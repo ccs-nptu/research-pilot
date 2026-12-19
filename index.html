@@ -615,7 +615,7 @@
                                     <th class="p-2">身分證字號</th>
                                     <th class="p-2">E-mail</th>
                                     <th class="p-2">指導老師</th>
-                                    <th class="p-2 text-center">雇用表</th>
+                                    <th class="p-2 text-center">僱用表</th>
                                     <th class="p-2 text-center">投稿資料</th>
                                     <th class="p-2 text-center">研究報告</th>
                                     <th class="p-2 text-center">指導評量表</th>
@@ -659,7 +659,7 @@
                             <label class="block text-xs font-bold text-[#9ab39d] mb-2">請選擇要檢核的項目（可複選）：</label>
                             <div class="flex flex-wrap gap-3 text-sm text-[#e4ebe5]">
                                 <label class="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[#3d4d43] bg-[#212824] cursor-pointer hover:border-[#7f9b82]">
-                                    <input type="checkbox" name="missing-check-item" value="hired" checked class="accent-[#7f9b82]"> 雇用表
+                                    <input type="checkbox" name="missing-check-item" value="hired" checked class="accent-[#7f9b82]"> 僱用表
                                 </label>
                                 <label class="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[#3d4d43] bg-[#212824] cursor-pointer hover:border-[#7f9b82]">
                                     <input type="checkbox" name="missing-check-item" value="report" checked class="accent-[#7f9b82]"> 投稿資料
@@ -1647,7 +1647,7 @@
                             idNumber: String(r['身分證字號'] || r.idNumber || '').trim(),
                             email: String(r['E-mail'] || r['Email'] || r.email || '').trim(),
                             advisor: String(r['指導老師'] || r.advisor || '').trim(),
-                            hired: r['雇用表'] === true || r['雇用表'] === '是' || r['雇用表'] === 'V' || r.hired === true,
+                            hired: r['僱用表'] === true || r['僱用表'] === '是' || r['僱用表'] === 'V' || r.hired === true,
                             evalForm: r['指導評量表'] === true || r['指導評量表'] === '是' || r['指導評量表'] === 'V' || r.evalForm === true,
                             passedNstc: r['通過國科會'] === true || r['通過國科會'] === '是' || r['通過國科會'] === 'V' || r.passedNstc === true
                         });
@@ -1673,7 +1673,7 @@
                 '身分證字號': c.idNumber || '',
                 'E-mail': c.email || '',
                 '指導老師': c.advisor || '',
-                '雇用表': c.hired ? 'V' : '',
+                '僱用表': c.hired ? 'V' : '',
                 '投稿資料': repSet.has((c.studentId || '').toUpperCase()) ? '已繳' : '未繳',
                 '研究報告': propSet.has((c.studentId || '').toUpperCase()) ? '已繳' : '未繳',
                 '指導評量表': c.evalForm ? 'V' : '',
@@ -1851,7 +1851,7 @@
                 if (t.teacherName && t.teacherEmail) advisorEmailMap.set(t.teacherName.trim(), t.teacherEmail);
             });
 
-            const LABEL_MAP = { hired: '雇用表', report: '投稿資料', proposal: '研究報告', evalForm: '指導評量表' };
+            const LABEL_MAP = { hired: '僱用表', report: '投稿資料', proposal: '研究報告', evalForm: '指導評量表' };
             cachedMissingList = [];
             checklist.forEach(c => {
                 const sid = (c.studentId || '').toUpperCase();
