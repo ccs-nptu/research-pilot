@@ -114,7 +114,7 @@
                     <i class="fa-solid fa-pen-to-square text-xs"></i>投稿完成回報
                 </button>
                 <button onclick="switchTab('proposal')" data-tab="proposal" class="nav-btn px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium text-[#cdd9cf] hover:bg-[#2a342e] transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-file-lines text-xs"></i>研究計畫繳交
+                    <i class="fa-solid fa-file-lines text-xs"></i>研究報告繳交
                 </button>
                 <button onclick="openAdminTab()" data-tab="admin" class="nav-btn sm:ml-2 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium border border-[#4a5d51] text-[#9ab39d] hover:bg-[#2a342e] transition flex items-center gap-1.5">
                     <i class="fa-solid fa-wrench text-xs"></i>管理者後台
@@ -353,7 +353,7 @@
             </div>
         </section>
 
-        <!-- 5. 研究計畫繳交 -->
+        <!-- 5. 研究報告繳交 -->
         <section id="tab-proposal" class="tab-panel">
             <div class="sage-card rounded-2xl p-6 sm:p-8 max-w-3xl mx-auto">
                 <div class="flex items-center gap-3 mb-6">
@@ -361,7 +361,7 @@
                         <i class="fa-solid fa-file-lines text-lg"></i>
                     </div>
                     <div>
-                        <h2 class="text-xl font-bold text-[#e6ede7]">研究計畫繳交</h2>
+                        <h2 class="text-xl font-bold text-[#e6ede7]">研究報告繳交</h2>
                         <p class="text-xs text-[#9ab39d]">上傳研究計畫報告電子檔</p>
                     </div>
                 </div>
@@ -382,9 +382,9 @@
                             <div class="w-12 h-12 rounded-full bg-[#212824] border border-[#4a5d51] text-[#9ab39d] flex items-center justify-center mb-2">
                                 <i class="fa-solid fa-file-arrow-up text-2xl"></i>
                             </div>
-                            <span id="prop-file-label" class="text-sm font-semibold text-[#e4ebe5]">點擊此處選擇研究計畫電子檔</span>
+                            <span id="prop-file-label" class="text-sm font-semibold text-[#e4ebe5]">點擊此處選擇研究計畫報告電子檔</span>
                             <span class="text-xs text-[#7f9b82] mt-1">支援 PDF、DOC、DOCX 格式</span>
-                            <input id="prop-file" type="file" required accept=".pdf,.doc,.docx" class="hidden" onchange="updateUploadLabel(this,'prop-file-label','點擊此處選擇研究計畫電子檔')">
+                            <input id="prop-file" type="file" required accept=".pdf,.doc,.docx" class="hidden" onchange="updateUploadLabel(this,'prop-file-label','點擊此處選擇研究計畫報告電子檔')">
                         </label>
                     </div>
                     <div class="pt-2">
@@ -426,7 +426,7 @@
                     <button onclick="switchAdminSubTab('teacher')" data-sub="teacher" class="admin-subtab px-3 py-1.5 rounded-lg border border-[#3d4d43] text-[#cdd9cf] text-xs sm:text-sm font-medium"><i class="fa-solid fa-chalkboard-user mr-1"></i>2. 教師申請資料</button>
                     <button onclick="switchAdminSubTab('files')" data-sub="files" class="admin-subtab px-3 py-1.5 rounded-lg border border-[#3d4d43] text-[#cdd9cf] text-xs sm:text-sm font-medium"><i class="fa-solid fa-folder-open mr-1"></i>3. 下載專區檔案管理</button>
                     <button onclick="switchAdminSubTab('reports')" data-sub="reports" class="admin-subtab px-3 py-1.5 rounded-lg border border-[#3d4d43] text-[#cdd9cf] text-xs sm:text-sm font-medium"><i class="fa-solid fa-pen-to-square mr-1"></i>4. 投稿完成回報資料</button>
-                    <button onclick="switchAdminSubTab('proposals')" data-sub="proposals" class="admin-subtab px-3 py-1.5 rounded-lg border border-[#3d4d43] text-[#cdd9cf] text-xs sm:text-sm font-medium"><i class="fa-solid fa-file-lines mr-1"></i>5. 研究計畫繳交資料</button>
+                    <button onclick="switchAdminSubTab('proposals')" data-sub="proposals" class="admin-subtab px-3 py-1.5 rounded-lg border border-[#3d4d43] text-[#cdd9cf] text-xs sm:text-sm font-medium"><i class="fa-solid fa-file-lines mr-1"></i>5. 研究報告繳交資料</button>
                     <button onclick="switchAdminSubTab('checklist')" data-sub="checklist" class="admin-subtab px-3 py-1.5 rounded-lg border border-[#3d4d43] text-[#cdd9cf] text-xs sm:text-sm font-medium"><i class="fa-solid fa-list-check mr-1"></i>6. 檢核作業</button>
                     <button onclick="switchAdminSubTab('notifications')" data-sub="notifications" class="admin-subtab px-3 py-1.5 rounded-lg border border-[#3d4d43] text-[#cdd9cf] text-xs sm:text-sm font-medium"><i class="fa-solid fa-envelope-open-text mr-1"></i>7. 郵件通知</button>
                 </div>
@@ -442,14 +442,14 @@
                                 <option value="teacher">教師申請</option>
                                 <option value="downloads">下載專區</option>
                                 <option value="report">投稿完成回報</option>
-                                <option value="proposal">研究計畫繳交</option>
+                                <option value="proposal">研究報告繳交</option>
                             </select>
                             <select id="sch-link2" class="sage-input px-3 py-2 rounded-lg text-sm">
                                 <option value="">連結站內頁面 2 (選填)</option>
                                 <option value="teacher">教師申請</option>
                                 <option value="downloads">下載專區</option>
                                 <option value="report">投稿完成回報</option>
-                                <option value="proposal">研究計畫繳交</option>
+                                <option value="proposal">研究報告繳交</option>
                             </select>
                         </div>
                         <div class="flex gap-2">
@@ -545,7 +545,7 @@
                     </form>
                     <div class="overflow-x-auto">
                         <table class="w-full text-sm border-collapse text-[#d6e0d8]">
-                            <thead><tr class="bg-[#181f1b] text-[#9ab39d] text-left"><th class="p-2.5">標題</th><th class="p-2.5">說明</th><th class="p-2.5">檔名</th><th class="p-2.5">操作</th></tr></thead>
+                            <thead><tr class="bg-[#181f1b] text-[#9ab39d] text-left"><th class="p-2.5">順序</th><th class="p-2.5">標題</th><th class="p-2.5">說明</th><th class="p-2.5">檔名</th><th class="p-2.5">操作</th></tr></thead>
                             <tbody id="admin-files-tbody"></tbody>
                         </table>
                     </div>
@@ -574,7 +574,7 @@
                     </div>
                 </div>
 
-                <!-- 後台 5: 研究計畫繳交資料 -->
+                <!-- 後台 5: 研究報告繳交資料 -->
                 <div id="admin-sub-proposals" class="admin-sub-panel hidden space-y-4">
                     <p class="text-sm font-bold text-[#e6ede7]">共 <span id="proposals-count" class="text-[#9ab39d]">0</span> 筆繳交</p>
                     <div class="overflow-x-auto">
@@ -747,14 +747,14 @@
                     <option value="teacher">教師申請</option>
                     <option value="downloads">下載專區</option>
                     <option value="report">投稿完成回報</option>
-                    <option value="proposal">研究計畫繳交</option>
+                    <option value="proposal">研究報告繳交</option>
                 </select>
                 <select id="edit-sch-link2" class="sage-input px-3 py-2 rounded-lg text-sm">
                     <option value="">連結站內頁面 2 (選填)</option>
                     <option value="teacher">教師申請</option>
                     <option value="downloads">下載專區</option>
                     <option value="report">投稿完成回報</option>
-                    <option value="proposal">研究計畫繳交</option>
+                    <option value="proposal">研究報告繳交</option>
                 </select>
             </div>
             <div class="flex gap-2">
@@ -878,7 +878,7 @@
             { id: 'sch-1', order: 1, date: '2026-11-27', isDeadline: true, content: '開放教師申請本方案', link1: 'teacher', link2: '' },
             { id: 'sch-2', order: 2, date: '2026-12-14', isDeadline: false, content: '審核結果通知', link1: '', link2: '' },
             { id: 'sch-3', order: 3, date: '', isDeadline: false, content: '投稿國科會補助大專學生研究計畫\n※請務必注意<a href="https://ads.nptu.edu.tw/index.php" target="_blank" class="underline text-[#9ab39d] font-semibold">學術發展組</a>公告', link1: '', link2: '' },
-            { id: 'sch-4', order: 4, date: '2027-02-19', isDeadline: true, content: '1. 繳交獎助型兼任助理相關文件《紙本》\n2. 投稿完成回報\n3. 研究計畫繳交', link1: 'report', link2: 'proposal' },
+            { id: 'sch-4', order: 4, date: '2027-02-19', isDeadline: true, content: '1. 繳交獎助型兼任助理相關文件《紙本》\n2. 投稿完成回報\n3. 研究報告繳交', link1: 'report', link2: 'proposal' },
             { id: 'sch-5', order: 5, date: '2027-05-03', isDeadline: true, content: '繳交學習計畫指導評量表《紙本》', link1: '', link2: '' }
         ];
 
@@ -933,8 +933,8 @@
             download: '下載專區',
             report: '投稿完成回報',
             reports: '投稿完成回報',
-            proposal: '研究計畫繳交',
-            proposals: '研究計畫繳交'
+            proposal: '研究報告繳交',
+            proposals: '研究報告繳交'
         };
         const PAGE_KEY_MAP = {
             teachers: 'teacher',
@@ -1248,21 +1248,52 @@
             }
             sendApplicationEmails(base.teacherName, base.teacherEmail, dept, submittedStudents);
             e.target.reset();
-            toggleSecondStudent(false);
             toggleOtherDept(false);
+            toggleSecondStudent(false);
             document.getElementById('teacher-apply-form').classList.add('hidden');
             document.getElementById('teacher-success-banner').classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            showToast('申請資料已送出！');
+            showToast('申請資料已成功送出！');
+        }
+
+        // 將 Google 雲端硬碟或 Google 文件網址轉為直接下載網址
+        function toDirectDownloadUrl(url) {
+            if (!url) return '#';
+            // 1. 一般檔案：drive.google.com/file/d/ID/...
+            const fileMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+            if (fileMatch && fileMatch[1]) {
+                return `https://drive.google.com/uc?export=download&id=${fileMatch[1]}`;
+            }
+            // 2. Google 文件：docs.google.com/document/d/ID/... -> 直接下載 .docx
+            const docMatch = url.match(/docs\.google\.com\/document\/d\/([a-zA-Z0-9_-]+)/);
+            if (docMatch && docMatch[1]) {
+                return `https://docs.google.com/document/d/${docMatch[1]}/export?format=docx`;
+            }
+            // 3. Google 試算表：docs.google.com/spreadsheets/d/ID/... -> 直接下載 .xlsx
+            const sheetMatch = url.match(/docs\.google\.com\/spreadsheets\/d\/([a-zA-Z0-9_-]+)/);
+            if (sheetMatch && sheetMatch[1]) {
+                return `https://docs.google.com/spreadsheets/d/${sheetMatch[1]}/export?format=xlsx`;
+            }
+            // 4. Google 簡報：docs.google.com/presentation/d/ID/... -> 直接下載 .pptx
+            const slideMatch = url.match(/docs\.google\.com\/presentation\/d\/([a-zA-Z0-9_-]+)/);
+            if (slideMatch && slideMatch[1]) {
+                return `https://docs.google.com/presentation/d/${slideMatch[1]}/export?format=pptx`;
+            }
+            // 5. 舊版 open?id=ID 格式
+            const openMatch = url.match(/drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/);
+            if (openMatch && openMatch[1]) {
+                return `https://drive.google.com/uc?export=download&id=${openMatch[1]}`;
+            }
+            return url;
         }
 
         // 下載專區
         async function renderFrontendDownloads() {
-            const list = await dbGetAll('downloads');
+            const list = (await dbGetAll('downloads')).sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
             const box = document.getElementById('frontend-downloads-list');
             if (!box) return;
             box.innerHTML = list.length ? list.map(f => {
-                const href = f.fileUrl || f.dataUrl || '#';
+                const rawHref = f.fileUrl || f.dataUrl || '#';
+                const href = toDirectDownloadUrl(rawHref);
                 return `<div class="border border-[#35423a] rounded-xl p-4 bg-[#181f1b] flex flex-col justify-between gap-3">
                     <div>
                         <h3 class="font-bold text-[#e6ede7]">${f.title}</h3>
@@ -1273,7 +1304,7 @@
             }).join('') : '<p class="text-sm text-[#9ab39d]">目前尚無上架檔案。</p>';
         }
 
-        // 投稿回報 & 研究計畫
+        // 投稿回報 & 研究報告繳交
         async function handleSubmissionReport(e) {
             e.preventDefault();
             const f = document.getElementById('rep-file').files[0];
@@ -1301,8 +1332,8 @@
                 createdAt: new Date().toLocaleString('zh-TW')
             });
             e.target.reset();
-            document.getElementById('prop-file-label').textContent = '點擊此處選擇研究計畫電子檔';
-            showToast('研究計畫已成功繳交！');
+            document.getElementById('prop-file-label').textContent = '點擊此處選擇研究計畫報告電子檔';
+            showToast('研究計畫報告已成功繳交！');
         }
 
         // 管理者後台
@@ -1501,42 +1532,55 @@
                 idNumber: existing ? (existing.idNumber || '') : '',
                 email: a.studentEmail,
                 advisor: a.teacherName,
-                advisorEmail: a.teacherEmail || (existing ? existing.advisorEmail || '' : ''),
+                advisorEmail: a.teacherEmail || (existing ? (existing.advisorEmail || '') : ''),
                 hired: existing ? !!existing.hired : false,
                 evalForm: existing ? !!existing.evalForm : false,
                 passedNstc: existing ? !!existing.passedNstc : false
             });
-            if (!silent) showToast(existing ? `已更新 ${a.studentName}（保留原身分證字號與勾選狀態）` : `已將 ${a.studentName} 轉入檢核清單`);
+            if (!silent) showToast(`已將 ${a.studentName} 轉入檢核清單`);
         }
         async function convertAllTeacherAppsToChecklist() {
             const apps = await dbGetAll('teacherApps');
             if (!apps.length) {
-                showToast('目前沒有可轉入的申請資料');
+                showToast('目前沒有可轉入的教師申請資料');
                 return;
             }
             for (const a of apps) await convertToChecklist(a.id, true);
-            showToast(`已成功將全部 ${apps.length} 筆資料轉入檢核清單（已有學生保留原勾選與身分證字號）`);
+            showToast(`已成功將全部 ${apps.length} 筆資料轉入檢核清單`);
         }
-        async function deleteTeacherApp(id) { await dbDelete('teacherApps', id); renderAdminTeacher(); }
+        async function deleteTeacherApp(id) {
+            await dbDelete('teacherApps', id);
+            renderAdminTeacher();
+            showToast('已刪除該筆申請資料');
+        }
 
-        // 後台 3: 檔案管理（含編輯功能）
+        // 後台 3: 檔案管理（含上下箭頭排序與編輯功能）
         async function addDownloadFile(e) {
             e.preventDefault();
             const f = document.getElementById('dl-file').files[0];
             if (!f) { showToast('請先選擇要上傳的檔案'); return; }
+            const list = await dbGetAll('downloads');
             const dataUrl = await blobToDataURL(f);
             await dbPut('downloads', {
-                id: 'dl-' + Date.now(), title: document.getElementById('dl-title').value.trim(),
-                desc: document.getElementById('dl-desc').value.trim(), fileName: f.name, dataUrl
+                id: 'dl-' + Date.now(),
+                order: list.length + 1,
+                title: document.getElementById('dl-title').value.trim(),
+                desc: document.getElementById('dl-desc').value.trim(),
+                fileName: f.name,
+                dataUrl
             });
             e.target.reset();
             document.getElementById('dl-file-label').textContent = '尚未選擇檔案';
             renderAdminFiles(); renderFrontendDownloads(); showToast('檔案已上傳');
         }
         async function renderAdminFiles() {
-            const list = await dbGetAll('downloads');
-            document.getElementById('admin-files-tbody').innerHTML = list.map(f => `
+            const list = (await dbGetAll('downloads')).sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+            document.getElementById('admin-files-tbody').innerHTML = list.map((f, i) => `
                 <tr class="border-b border-[#313d35]">
+                    <td class="p-2 whitespace-nowrap">
+                        <button onclick="moveDownload('${f.id}',-1)" class="px-1.5 py-0.5 border border-[#4a5d51] rounded text-xs text-[#9ab39d] disabled:opacity-40" ${i===0?'disabled':''}><i class="fa-solid fa-arrow-up"></i></button>
+                        <button onclick="moveDownload('${f.id}',1)" class="px-1.5 py-0.5 border border-[#4a5d51] rounded text-xs text-[#9ab39d] disabled:opacity-40" ${i===list.length-1?'disabled':''}><i class="fa-solid fa-arrow-down"></i></button>
+                    </td>
                     <td class="p-2 font-medium text-[#e6ede7]">${f.title}</td>
                     <td class="p-2 text-sm whitespace-pre-line">${formatRichText(f.desc)}</td>
                     <td class="p-2">${f.fileName}</td>
@@ -1545,6 +1589,19 @@
                         <button onclick="deleteDownload('${f.id}')" class="px-2 py-1 rounded bg-[#3b2828] text-[#e09d9d] text-xs">刪除</button>
                     </td>
                 </tr>`).join('');
+        }
+        async function moveDownload(id, dir) {
+            const list = (await dbGetAll('downloads')).sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+            const idx = list.findIndex(x => x.id === id), target = idx + dir;
+            if (target < 0 || target >= list.length) return;
+            [list[idx], list[target]] = [list[target], list[idx]];
+            for (let i = 0; i < list.length; i++) {
+                list[i].order = i + 1;
+                await dbPut('downloads', list[i]);
+            }
+            renderAdminFiles();
+            renderFrontendDownloads();
+            showToast('順序已更新');
         }
         async function openEditDownload(id) {
             const list = await dbGetAll('downloads');
@@ -1576,7 +1633,7 @@
         }
         async function deleteDownload(id) { await dbDelete('downloads', id); renderAdminFiles(); renderFrontendDownloads(); }
 
-        // 後台 4 & 5: 投稿回報與研究計畫
+        // 後台 4 & 5: 投稿回報與研究報告繳交
         function saveReportNotice() {
             const val = document.getElementById('report-notice-input').value;
             localStorage.setItem('reportNotice', val);
