@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大專生專題研究前導型方案 | 國立屏東大學資訊學院</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #181f1b;
+            color: #e4ebe5;
+        }
+        .sage-gradient {
+            background: linear-gradient(135deg, #181f1b 0%, #212824 55%, #181f1b 100%);
+        }
+        .sage-card {
+            background: #212824;
+            border: 1px solid #35423a;
+            box-shadow: 0 8px 28px -6px rgba(0, 0, 0, 0.45);
+        }
+        .sage-input {
+            background-color: #181f1b;
+            border: 1px solid #3d4d43;
+            color: #e4ebe5;
+        }
+        .sage-input:focus {
+            outline: none;
+            border-color: #9ab39d;
+            box-shadow: 0 0 0 2px rgba(154, 179, 157, 0.25);
+        }
+        .nav-btn.active {
+            background-color: #7f9b82;
+            color: #181f1b;
+            font-weight: 700;
+            box-shadow: 0 2px 10px rgba(127, 155, 130, 0.25);
+        }
+        .admin-subtab.active {
+            background-color: #7f9b82;
+            color: #181f1b;
+            border-color: #7f9b82;
+            font-weight: 700;
+        }
+        .tab-panel { display: none; animation: fadeIn 0.28s ease-out; }
+        .tab-panel.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .timeline-scroll::-webkit-scrollbar { height: 7px; }
+        .timeline-scroll::-webkit-scrollbar-track { background: #181f1b; border-radius: 999px; }
+        .timeline-scroll::-webkit-scrollbar-thumb { background: #4a5d51; border-radius: 999px; }
+        @keyframes nodeGlow {
+            0%, 100% { box-shadow: 0 0 8px rgba(154, 179, 157, 0.35), 0 0 18px rgba(127, 155, 130, 0.18); }
+            50% { box-shadow: 0 0 16px rgba(154, 179, 157, 0.72), 0 0 28px rgba(127, 155, 130, 0.42); }
+        }
+        .timeline-node-glow {
+            animation: nodeGlow 2.8s ease-in-out infinite;
+        }
+        @keyframes streamFlow {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .timeline-stream {
+            background: linear-gradient(90deg, #35423a 0%, #4a5d51 35%, #c2dac5 50%, #4a5d51 65%, #35423a 100%);
+            background-size: 200% 100%;
+            animation: streamFlow 4s linear infinite;
+            box-shadow: 0 0 8px rgba(154, 179, 157, 0.28);
+        }
+        @keyframes sloganShimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        .slogan-shimmer {
+            background: linear-gradient(90deg, #8fa692 0%, #8fa692 35%, #eef5ef 50%, #8fa692 65%, #8fa692 100%);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: sloganShimmer 4.5s linear infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- 頂部導覽列（選單直接列於頁面上，不縮成三條線） -->
+    <header class="sticky top-0 z-40 bg-[#181f1b]/95 backdrop-blur border-b border-[#313d35]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('schedule')">
+                <div class="w-10 h-10 rounded-xl bg-[#212824] border border-[#7f9b82]/50 text-[#9ab39d] flex items-center justify-center shadow-sm">
+                    <i class="fa-solid fa-graduation-cap text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold text-[#e6ede7] leading-tight">大專生專題研究前導型方案</h1>
+                    <p class="text-[11px] sm:text-xs text-[#9ab39d] font-medium">國立屏東大學資訊學院</p>
+                </div>
+            </div>
+
+            <!-- 前台選單（全尺寸直接展開） -->
+            <nav class="flex flex-wrap items-center gap-1.5">
+                <button onclick="switchTab('schedule')" data-tab="schedule" class="nav-btn active px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium text-[#cdd9cf] hover:bg-[#2a342e] transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-calendar-days text-xs"></i>作業時程
+                </button>
+                <button onclick="switchTab('teacher')" data-tab="teacher" class="nav-btn px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium text-[#cdd9cf] hover:bg-[#2a342e] transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-chalkboard-user text-xs"></i>教師申請
+                </button>
+                <button onclick="switchTab('downloads')" data-tab="downloads" class="nav-btn px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium text-[#cdd9cf] hover:bg-[#2a342e] transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-folder-open text-xs"></i>下載專區
+                </button>
+                <button onclick="switchTab('report')" data-tab="report" class="nav-btn px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium text-[#cdd9cf] hover:bg-[#2a342e] transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-pen-to-square text-xs"></i>投稿完成回報
+                </button>
+                <button onclick="switchTab('proposal')" data-tab="proposal" class="nav-btn px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium text-[#cdd9cf] hover:bg-[#2a342e] transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-file-lines text-xs"></i>研究計畫繳交
+                </button>
+                <button onclick="openAdminTab()" data-tab="admin" class="nav-btn sm:ml-2 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium border border-[#4a5d51] text-[#9ab39d] hover:bg-[#2a342e] transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-wrench text-xs"></i>管理者後台
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 置中寬廣生命之樹橫幅（含圓點漂浮動畫與樹根斜線光澤流動） -->
+    <section class="relative sage-gradient overflow-hidden h-56 sm:h-64 md:h-72 border-b border-[#313d35]">
+        <canvas id="techTreeCanvas" class="w-full h-full block"></canvas>
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#181f1b]/85 via-transparent to-transparent"></div>
+        <div class="pointer-events-none absolute bottom-3 left-0 right-0 text-center px-4">
+            <h2 class="slogan-shimmer text-xs sm:text-sm font-medium tracking-[0.28em] drop-shadow">匯聚知識力量．探索未來新境</h2>
+        </div>
+    </section>
+
+    <!-- 主要內容區 -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
+
+        <!-- 1. 作業時程 -->
+        <section id="tab-schedule" class="tab-panel active">
+            <div class="sage-card rounded-2xl p-6 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-8">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-[#181f1b] border border-[#3d4d43] text-[#9ab39d] flex items-center justify-center">
+                            <i class="fa-solid fa-calendar-days text-lg"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-[#e6ede7]">作業時程</h2>
+                            <p class="text-xs text-[#9ab39d]">重要時段與繳交資料一覽</p>
+                        </div>
+                    </div>
+                </div>
+                <div id="timeline-container" class="timeline-scroll overflow-x-auto pb-4"></div>
+            </div>
+        </section>
+
+        <!-- 2. 教師申請 -->
+        <section id="tab-teacher" class="tab-panel">
+            <div class="sage-card rounded-2xl p-6 sm:p-8 max-w-4xl mx-auto">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-[#181f1b] border border-[#3d4d43] text-[#9ab39d] flex items-center justify-center">
+                        <i class="fa-solid fa-chalkboard-user text-lg"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-[#e6ede7]">教師申請</h2>
+                        <p class="text-xs text-[#9ab39d]">指導教授推薦與專題申請登錄</p>
+                    </div>
+                </div>
+
+                <!-- 申請說明 -->
+                <div class="bg-[#181f1b] border border-[#35423a] rounded-xl p-5 mb-6">
+                    <h3 class="text-sm font-bold text-[#9ab39d] mb-2 flex items-center gap-2"><i class="fa-solid fa-circle-info"></i>申請說明</h3>
+                    <div id="teacher-guidelines-display" class="text-sm text-[#cdd9cf] leading-relaxed whitespace-pre-line"></div>
+                </div>
+
+                <!-- 截止通知 -->
+                <div id="teacher-closed-banner" class="hidden bg-[#2b2a22] border border-[#5e563c] rounded-xl p-6 text-center">
+                    <i class="fa-solid fa-clock text-3xl text-[#d1be8a] mb-2"></i>
+                    <p id="teacher-closed-message" class="text-lg font-bold text-[#e8dcc0]">本方案申請已截止</p>
+                </div>
+
+                <!-- 申請送出成功畫面（只保留返回作業時程按鈕） -->
+                <div id="teacher-success-banner" class="hidden bg-[#1b2620] border border-[#7f9b82] rounded-2xl p-8 sm:p-10 text-center space-y-4">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-[#2a3b31] border border-[#7f9b82] text-[#9ab39d] flex items-center justify-center">
+                        <i class="fa-solid fa-circle-check text-3xl"></i>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-[#e6ede7]">已收到您的申請資料，請靜候審查通知，謝謝老師。</h3>
+                    <p class="text-xs sm:text-sm text-[#9ab39d]">系統將寄送確認通知信至指導老師與學生之電子信箱。</p>
+                    <div class="flex flex-wrap justify-center gap-3 pt-2">
+                        <button type="button" onclick="switchTab('schedule')" class="px-5 py-2.5 rounded-xl bg-[#7f9b82] hover:bg-[#9ab39d] text-[#181f1b] font-bold text-sm transition">
+                            <i class="fa-solid fa-calendar-days mr-1.5"></i>返回作業時程
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 教師申請表單 -->
+                <form id="teacher-apply-form" onsubmit="handleTeacherApply(event)" class="space-y-6">
+                    <div class="border border-[#35423a] rounded-xl p-5 bg-[#1b221e]">
+                        <h3 class="text-base font-bold text-[#e6ede7] mb-4 pb-2 border-b border-[#313d35]">一、指導老師資訊</h3>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-[#cdd9cf] mb-1">指導老師姓名 <span class="text-[#d18a8a]">*</span></label>
+                                <input id="ta-teacher-name" type="text" required class="sage-input w-full px-3.5 py-2 rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-[#cdd9cf] mb-1">E-mail <span class="text-[#d18a8a]">*</span></label>
+                                <input id="ta-teacher-email" type="email" required class="sage-input w-full px-3.5 py-2 rounded-lg">
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <label class="block text-sm font-medium text-[#cdd9cf] mb-2">老師系所 <span class="text-[#d18a8a]">*</span></label>
+                            <div class="grid sm:grid-cols-2 gap-2 text-sm text-[#d4dfd6]">
+                                <label class="flex items-center gap-2 p-2 rounded-lg border border-[#35423a] bg-[#212824] hover:bg-[#2a342e] cursor-pointer"><input type="radio" name="ta-dept" value="電腦與通訊學系" required onchange="toggleOtherDept(false)" class="accent-[#7f9b82]"> 電腦與通訊學系</label>
+                                <label class="flex items-center gap-2 p-2 rounded-lg border border-[#35423a] bg-[#212824] hover:bg-[#2a342e] cursor-pointer"><input type="radio" name="ta-dept" value="資訊工程學系" onchange="toggleOtherDept(false)" class="accent-[#7f9b82]"> 資訊工程學系</label>
+                                <label class="flex items-center gap-2 p-2 rounded-lg border border-[#35423a] bg-[#212824] hover:bg-[#2a342e] cursor-pointer"><input type="radio" name="ta-dept" value="電腦科學與人工智慧學系" onchange="toggleOtherDept(false)" class="accent-[#7f9b82]"> 電腦科學與人工智慧學系</label>
+                                <label class="flex items-center gap-2 p-2 rounded-lg border border-[#35423a] bg-[#212824] hover:bg-[#2a342e] cursor-pointer"><input type="radio" name="ta-dept" value="資訊管理學系" onchange="toggleOtherDept(false)" class="accent-[#7f9b82]"> 資訊管理學系</label>
+                                <label class="flex items-center gap-2 p-2 rounded-lg border border-[#35423a] bg-[#212824] hover:bg-[#2a342e] cursor-pointer"><input type="radio" name="ta-dept" value="智慧機器人學系" onchange="toggleOtherDept(false)" class="accent-[#7f9b82]"> 智慧機器人學系</label>
+                                <label class="flex items-center gap-2 p-2 rounded-lg border border-[#35423a] bg-[#212824] hover:bg-[#2a342e] cursor-pointer"><input type="radio" name="ta-dept" value="其他" onchange="toggleOtherDept(true)" class="accent-[#7f9b82]"> 其他</label>
+                            </div>
+                            <input id="ta-dept-other" type="text" placeholder="請填寫系所名稱" class="sage-input hidden mt-2 w-full sm:w-80 px-3.5 py-2 rounded-lg text-sm">
+                        </div>
+                    </div>
+
+                    <!-- 學生 1 -->
+                    <div class="border border-[#35423a] rounded-xl p-5 bg-[#1b221e]">
+                        <h3 class="text-base font-bold text-[#e6ede7] mb-4 pb-2 border-b border-[#313d35]">二、推薦學生基本資料（第一位）</h3>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-[#cdd9cf] mb-1">系級 <span class="text-[#d18a8a]">*</span></label>
+                                <input id="ta-s1-class" type="text" required class="sage-input w-full px-3.5 py-2 rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-[#cdd9cf] mb-1">學號 <span class="text-[#d18a8a]">*</span></label>
+                                <input id="ta-s1-id" type="text" required placeholder="英文字母請大寫" class="sage-input w-full px-3.5 py-2 rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-[#cdd9cf] mb-1">姓名 <span class="text-[#d18a8a]">*</span></label>
+                                <input id="ta-s1-name" type="text" required class="sage-input w-full px-3.5 py-2 rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-[#cdd9cf] mb-1">E-mail <span class="text-[#d18a8a]">*</span></label>
+                                <input id="ta-s1-email" type="email" required class="sage-input w-full px-3.5 py-2 rounded-lg">
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <label class="block text-sm font-medium text-[#cdd9cf] mb-1">研究計畫概述 <span class="text-[#d18a8a]">*</span></label>
+                            <p class="text-xs text-[#9ab39d] mb-1.5">請填寫預計執行的專題研究內容，簡短說明即可。</p>
+                            <textarea id="ta-s1-summary" rows="3" required class="sage-input w-full px-3.5 py-2 rounded-lg"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- 勾選第二位 -->
+                    <label class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#181f1b] border border-[#3d4d43] cursor-pointer text-sm font-medium text-[#9ab39d]">
+                        <input id="ta-has-s2" type="checkbox" onchange="toggleSecondStudent(this.checked)" class="w-4 h-4 accent-[#7f9b82]">
+                        是否填寫第二位學生資料
+                    </label>
+
+                    <div id="ta-s2-block" class="hidden border border-[#35423a] rounded-xl p-5 bg-[#1b221e]">
+                        <h3 class="text-base font-bold text-[#e6ede7] mb-4 pb-2 border-b border-[#313d35]">三、推薦學生基本資料（第二位）</h3>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-[#cdd9cf] mb-1">系級 <span class="text-[#d18a8a]">*</span></label>
+                                <input id="ta-s2-class" type="text" class="sage-input w-full px-3.5 py-2 rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-[#cdd9cf] mb-1">學號 <span class="text-[#d18a8a]">*</span></label>
+                                <input id="ta-s2-id" type="text" placeholder="英文字母請大寫" class="sage-input w-full px-3.5 py-2 rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-[#cdd9cf] mb-1">姓名 <span class="text-[#d18a8a]">*</span></label>
+                                <input id="ta-s2-name" type="text" class="sage-input w-full px-3.5 py-2 rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-[#cdd9cf] mb-1">E-mail <span class="text-[#d18a8a]">*</span></label>
+                                <input id="ta-s2-email" type="email" class="sage-input w-full px-3.5 py-2 rounded-lg">
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <label class="block text-sm font-medium text-[#cdd9cf] mb-1">研究計畫概述 <span class="text-[#d18a8a]">*</span></label>
+                            <p class="text-xs text-[#9ab39d] mb-1.5">請填寫預計執行的專題研究內容，簡短說明即可。</p>
+                            <textarea id="ta-s2-summary" rows="3" class="sage-input w-full px-3.5 py-2 rounded-lg"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="submit" class="w-full py-3 rounded-xl bg-[#7f9b82] hover:bg-[#9ab39d] text-[#181f1b] font-bold shadow-sm transition inline-flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>送出教師申請
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- 3. 下載專區（一行 3 個） -->
+        <section id="tab-downloads" class="tab-panel">
+            <div class="sage-card rounded-2xl p-6 sm:p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-[#181f1b] border border-[#3d4d43] text-[#9ab39d] flex items-center justify-center">
+                        <i class="fa-solid fa-folder-open text-lg"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-[#e6ede7]">下載專區</h2>
+                        <p class="text-xs text-[#9ab39d]">提供大專生專題研究前導型方案相關表件下載</p>
+                    </div>
+                </div>
+                <div id="frontend-downloads-list" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+        </section>
+
+        <!-- 4. 投稿完成回報 -->
+        <section id="tab-report" class="tab-panel">
+            <div class="sage-card rounded-2xl p-6 sm:p-8 max-w-3xl mx-auto">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-[#181f1b] border border-[#3d4d43] text-[#9ab39d] flex items-center justify-center">
+                        <i class="fa-solid fa-pen-to-square text-lg"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-[#e6ede7]">投稿完成回報</h2>
+                        <p class="text-xs text-[#9ab39d]">上傳國科會大專學生研究計畫投稿完成證明</p>
+                    </div>
+                </div>
+                <div class="bg-[#181f1b] border border-[#35423a] rounded-xl p-4 mb-6">
+                    <h3 class="text-sm font-bold text-[#9ab39d] mb-1.5"><i class="fa-solid fa-circle-info mr-1.5"></i>上傳說明與注意事項</h3>
+                    <div id="report-notice-display" class="text-sm text-[#cdd9cf] leading-relaxed whitespace-pre-line"></div>
+                </div>
+                <form onsubmit="handleSubmissionReport(event)" class="space-y-4">
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-[#cdd9cf] mb-1">學號 <span class="text-[#d18a8a]">*</span></label>
+                            <input id="rep-sid" type="text" required placeholder="英文字母請大寫" class="sage-input w-full px-3.5 py-2.5 rounded-lg">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-[#cdd9cf] mb-1">姓名 <span class="text-[#d18a8a]">*</span></label>
+                            <input id="rep-name" type="text" required class="sage-input w-full px-3.5 py-2.5 rounded-lg">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-[#cdd9cf] mb-1.5">上傳投稿證明檔案 <span class="text-[#d18a8a]">*</span></label>
+                        <label for="rep-file" class="flex flex-col items-center justify-center w-full h-40 border-2 border-dashed border-[#4a5d51] rounded-2xl bg-[#181f1b] hover:bg-[#1f2823] cursor-pointer transition">
+                            <div class="w-12 h-12 rounded-full bg-[#212824] border border-[#4a5d51] text-[#9ab39d] flex items-center justify-center mb-2">
+                                <i class="fa-solid fa-cloud-arrow-up text-2xl"></i>
+                            </div>
+                            <span id="rep-file-label" class="text-sm font-semibold text-[#e4ebe5]">點擊此處選擇檔案或拖曳上傳</span>
+                            <span class="text-xs text-[#7f9b82] mt-1">支援 PDF、JPG、PNG 格式</span>
+                            <input id="rep-file" type="file" required accept=".pdf,.jpg,.jpeg,.png" class="hidden" onchange="updateUploadLabel(this,'rep-file-label','點擊此處選擇檔案或拖曳上傳')">
+                        </label>
+                    </div>
+                    <div class="pt-2">
+                        <button type="submit" class="w-full py-3 rounded-xl bg-[#7f9b82] hover:bg-[#9ab39d] text-[#181f1b] font-bold shadow-sm transition inline-flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>確認送出投稿回報
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- 5. 研究計畫繳交 -->
+        <section id="tab-proposal" class="tab-panel">
+            <div class="sage-card rounded-2xl p-6 sm:p-8 max-w-3xl mx-auto">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-[#181f1b] border border-[#3d4d43] text-[#9ab39d] flex items-center justify-center">
+                        <i class="fa-solid fa-file-lines text-lg"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-[#e6ede7]">研究計畫繳交</h2>
+                        <p class="text-xs text-[#9ab39d]">上傳研究計畫申請書 / 報告電子檔</p>
+                    </div>
+                </div>
+                <form onsubmit="handleProposalUpload(event)" class="space-y-4">
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-[#cdd9cf] mb-1">學號 <span class="text-[#d18a8a]">*</span></label>
+                            <input id="prop-sid" type="text" required placeholder="英文字母請大寫" class="sage-input w-full px-3.5 py-2.5 rounded-lg">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-[#cdd9cf] mb-1">姓名 <span class="text-[#d18a8a]">*</span></label>
+                            <input id="prop-name" type="text" required class="sage-input w-full px-3.5 py-2.5 rounded-lg">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-[#cdd9cf] mb-1.5">上傳研究計畫檔案 <span class="text-[#d18a8a]">*</span></label>
+                        <label for="prop-file" class="flex flex-col items-center justify-center w-full h-40 border-2 border-dashed border-[#4a5d51] rounded-2xl bg-[#181f1b] hover:bg-[#1f2823] cursor-pointer transition">
+                            <div class="w-12 h-12 rounded-full bg-[#212824] border border-[#4a5d51] text-[#9ab39d] flex items-center justify-center mb-2">
+                                <i class="fa-solid fa-file-arrow-up text-2xl"></i>
+                            </div>
+                            <span id="prop-file-label" class="text-sm font-semibold text-[#e4ebe5]">點擊此處選擇研究計畫電子檔</span>
+                            <span class="text-xs text-[#7f9b82] mt-1">支援 PDF、DOC、DOCX 格式</span>
+                            <input id="prop-file" type="file" required accept=".pdf,.doc,.docx" class="hidden" onchange="updateUploadLabel(this,'prop-file-label','點擊此處選擇研究計畫電子檔')">
+                        </label>
+                    </div>
+                    <div class="pt-2">
+                        <button type="submit" class="w-full py-3 rounded-xl bg-[#7f9b82] hover:bg-[#9ab39d] text-[#181f1b] font-bold shadow-sm transition inline-flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-upload"></i>確認繳交研究計畫
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- 6. 管理者後台 -->
+        <section id="tab-admin" class="tab-panel">
+            <!-- 登入畫面 -->
+            <div id="admin-login-box" class="sage-card rounded-2xl p-8 max-w-md mx-auto">
+                <div class="text-center mb-6">
+                    <div class="w-12 h-12 mx-auto rounded-2xl bg-[#181f1b] border border-[#7f9b82]/50 text-[#9ab39d] flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-wrench text-xl"></i>
+                    </div>
+                    <h2 class="text-xl font-bold text-[#e6ede7]">管理者後台登入</h2>
+                </div>
+                <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                    <input id="admin-user" type="text" placeholder="帳號" required class="sage-input w-full px-4 py-2.5 rounded-lg">
+                    <input id="admin-pass" type="password" placeholder="密碼" required class="sage-input w-full px-4 py-2.5 rounded-lg">
+                    <button type="submit" class="w-full py-2.5 rounded-lg bg-[#7f9b82] hover:bg-[#9ab39d] text-[#181f1b] font-bold transition">登入</button>
+                </form>
+            </div>
+
+            <!-- 管理控制台 -->
+            <div id="admin-dashboard" class="hidden sage-card rounded-2xl p-5 sm:p-7">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-[#35423a]">
+                    <h2 class="text-xl font-bold text-[#e6ede7] flex items-center gap-2"><i class="fa-solid fa-wrench text-[#9ab39d]"></i>管理者後台</h2>
+                    <button onclick="handleAdminLogout()" class="px-3.5 py-1.5 rounded-lg border border-[#4a5d51] text-sm text-[#cdd9cf] hover:bg-[#2a342e]"><i class="fa-solid fa-right-from-bracket mr-1"></i>登出</button>
+                </div>
+
+                <!-- 後台子分頁 -->
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <button onclick="switchAdminSubTab('schedule')" data-sub="schedule" class="admin-subtab active px-3 py-1.5 rounded-lg border border-[#3d4d43] text-[#cdd9cf] text-xs sm:text-sm font-medium"><i class="fa-solid fa-calendar-days mr-1"></i>1. 作業時程管理</button>
+                    <button onclick="switchAdminSubTab('teacher')" data-sub="teacher" class="admin-subtab px-3 py-1.5 rounded-lg border border-[#3d4d43] text-[#cdd9cf] text-xs sm:text-sm font-medium"><i class="fa-solid fa-chalkboard-user mr-1"></i>2. 教師申請資料</button>
+                    <button onclick="switchAdminSubTab('files')" data-sub="files" class="admin-subtab px-3 py-1.5 rounded-lg border border-[#3d4d43] text-[#cdd9cf] text-xs sm:text-sm font-medium"><i class="fa-solid fa-folder-open mr-1"></i>3. 下載專區檔案管理</button>
+                    <button onclick="switchAdminSubTab('reports')" data-sub="reports" class="admin-subtab px-3 py-1.5 rounded-lg border border-[#3d4d43] text-[#cdd9cf] text-xs sm:text-sm font-medium"><i class="fa-solid fa-pen-to-square mr-1"></i>4. 投稿完成回報資料</button>
+                    <button onclick="switchAdminSubTab('proposals')" data-sub="proposals" class="admin-subtab px-3 py-1.5 rounded-lg border border-[#3d4d43] text-[#cdd9cf] text-xs sm:text-sm font-medium"><i class="fa-solid fa-file-lines mr-1"></i>5. 研究計畫繳交資料</button>
+                    <button onclick="switchAdminSubTab('checklist')" data-sub="checklist" class="admin-subtab px-3 py-1.5 rounded-lg border border-[#3d4d43] text-[#cdd9cf] text-xs sm:text-sm font-medium"><i class="fa-solid fa-list-check mr-1"></i>6. 檢核作業</button>
+                </div>
+
+                <!-- 後台 1: 作業時程 -->
+                <div id="admin-sub-schedule" class="admin-sub-panel">
+                    <form onsubmit="addScheduleNode(event)" class="bg-[#181f1b] border border-[#35423a] rounded-xl p-4 mb-5 space-y-3">
+                        <div class="grid sm:grid-cols-4 gap-3 items-center">
+                            <input id="sch-date" type="date" class="sage-input px-3 py-2 rounded-lg text-sm">
+                            <label class="flex items-center gap-2 text-sm text-[#cdd9cf]"><input id="sch-deadline" type="checkbox" class="accent-[#7f9b82]"> 日期後加上「截止」</label>
+                            <select id="sch-link1" class="sage-input px-3 py-2 rounded-lg text-sm">
+                                <option value="">連結站內頁面 1 (選填)</option>
+                                <option value="teacher">教師申請</option>
+                                <option value="downloads">下載專區</option>
+                                <option value="report">投稿完成回報</option>
+                                <option value="proposal">研究計畫繳交</option>
+                            </select>
+                            <select id="sch-link2" class="sage-input px-3 py-2 rounded-lg text-sm">
+                                <option value="">連結站內頁面 2 (選填)</option>
+                                <option value="teacher">教師申請</option>
+                                <option value="downloads">下載專區</option>
+                                <option value="report">投稿完成回報</option>
+                                <option value="proposal">研究計畫繳交</option>
+                            </select>
+                        </div>
+                        <textarea id="sch-content" rows="2" required placeholder="事件或繳交資料內容（支援換行）" class="sage-input w-full px-3 py-2 rounded-lg text-sm"></textarea>
+                        <button type="submit" class="px-4 py-2 rounded-lg bg-[#7f9b82] text-[#181f1b] text-sm font-bold"><i class="fa-solid fa-plus mr-1"></i>新增時程節點</button>
+                    </form>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm border-collapse text-[#d6e0d8]">
+                            <thead><tr class="bg-[#181f1b] text-[#9ab39d] text-left"><th class="p-2.5">順序</th><th class="p-2.5">日期</th><th class="p-2.5">說明內容</th><th class="p-2.5">操作</th></tr></thead>
+                            <tbody id="admin-schedule-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 後台 2: 教師申請資料 -->
+                <div id="admin-sub-teacher" class="admin-sub-panel hidden space-y-5">
+                    <div class="bg-[#181f1b] border border-[#35423a] rounded-xl p-4 space-y-3">
+                        <h3 class="font-bold text-sm text-[#9ab39d]">開放／關閉申請日期設定</h3>
+                        <div class="grid sm:grid-cols-4 gap-3 items-center">
+                            <label class="text-xs text-[#cdd9cf]">開放日期 <input id="ta-open-date" type="date" class="sage-input block w-full mt-1 px-2.5 py-1.5 rounded"></label>
+                            <label class="text-xs text-[#cdd9cf]">關閉日期 <input id="ta-close-date" type="date" class="sage-input block w-full mt-1 px-2.5 py-1.5 rounded"></label>
+                            <label class="flex items-center gap-2 text-sm text-[#cdd9cf] mt-4"><input id="ta-force-closed" type="checkbox" class="accent-[#7f9b82]"> 手動關閉申請</label>
+                            <button onclick="saveTeacherSettings()" class="mt-4 px-4 py-2 rounded-lg bg-[#7f9b82] text-[#181f1b] font-bold text-sm">儲存開放設定</button>
+                        </div>
+                        <input id="ta-closed-msg-input" type="text" placeholder="關閉申請時顯示的簡短文字通知（預設：本方案申請已截止）" class="sage-input w-full px-3 py-2 rounded-lg text-sm">
+                    </div>
+
+                    <div class="bg-[#181f1b] border border-[#35423a] rounded-xl p-4 space-y-2">
+                        <h3 class="font-bold text-sm text-[#9ab39d]">編輯前台「申請說明」</h3>
+                        <textarea id="ta-guidelines-input" rows="5" class="sage-input w-full px-3 py-2 rounded-lg text-sm"></textarea>
+                        <button onclick="saveTeacherGuidelines()" class="px-4 py-1.5 rounded-lg bg-[#7f9b82] text-[#181f1b] font-bold text-sm">儲存申請說明</button>
+                    </div>
+
+                    <div class="bg-[#181f1b] border border-[#35423a] rounded-xl p-4 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="font-bold text-sm text-[#9ab39d]"><i class="fa-solid fa-envelope mr-1.5"></i>自動通知信件範本（送出申請後寄給老師及學生）</h3>
+                            <span class="text-[11px] text-[#7f9b82]">可用變數：{teacherName} 老師姓名、{studentName} 學生姓名、{studentId} 學號、{details} 完整填寫資料</span>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-[#cdd9cf] mb-1">郵件主旨</label>
+                            <input id="ta-email-subject" type="text" class="sage-input w-full px-3 py-2 rounded-lg text-sm" placeholder="【大專生專題研究前導型方案】已收到申請資料">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-[#cdd9cf] mb-1">郵件內容</label>
+                            <textarea id="ta-email-body" rows="6" class="sage-input w-full px-3 py-2 rounded-lg text-sm"></textarea>
+                        </div>
+                        <button onclick="saveTeacherEmailTemplate()" class="px-4 py-1.5 rounded-lg bg-[#7f9b82] text-[#181f1b] font-bold text-sm">儲存信件範本</button>
+                    </div>
+
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm font-bold text-[#e6ede7]">已收到申請：<span id="ta-count" class="text-[#9ab39d]">0</span> 筆</span>
+                        <button onclick="convertAllTeacherAppsToChecklist()" class="px-3.5 py-1.5 rounded-lg bg-[#7f9b82] text-[#181f1b] font-bold text-xs"><i class="fa-solid fa-check-double mr-1"></i>全部轉成檢核清單</button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs border-collapse text-[#d6e0d8]">
+                            <thead><tr class="bg-[#181f1b] text-[#9ab39d] text-left"><th class="p-2">系級</th><th class="p-2">學號</th><th class="p-2">姓名</th><th class="p-2">E-mail</th><th class="p-2">指導老師</th><th class="p-2">老師E-mail</th><th class="p-2">系所</th><th class="p-2">研究計畫概述</th><th class="p-2">申請時間</th><th class="p-2">操作</th></tr></thead>
+                            <tbody id="admin-ta-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 後台 3: 下載專區檔案管理 -->
+                <div id="admin-sub-files" class="admin-sub-panel hidden space-y-4">
+                    <form onsubmit="addDownloadFile(event)" class="bg-[#181f1b] border border-[#35423a] rounded-xl p-4 space-y-3">
+                        <div class="grid sm:grid-cols-2 gap-3 items-center">
+                            <input id="dl-title" type="text" required placeholder="檔案標題" class="sage-input px-3 py-2 rounded-lg text-sm">
+                            <div class="flex items-center gap-2">
+                                <label class="px-3 py-2 rounded-lg border border-[#7f9b82] text-[#9ab39d] hover:bg-[#212824] text-xs cursor-pointer inline-flex items-center gap-1.5 shrink-0 transition">
+                                    <i class="fa-solid fa-file-arrow-up"></i>選擇檔案
+                                    <input id="dl-file" type="file" required class="hidden" onchange="updateUploadLabel(this,'dl-file-label','尚未選擇檔案')">
+                                </label>
+                                <span id="dl-file-label" class="text-xs text-[#7f9b82] truncate">尚未選擇檔案</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button type="button" onclick="insertTextFormat('dl-desc','bold')" class="px-2.5 py-1 rounded bg-[#212824] border border-[#4a5d51] text-[#9ab39d] text-xs font-bold">B 粗體</button>
+                            <button type="button" onclick="insertTextFormat('dl-desc','mark')" class="px-2.5 py-1 rounded bg-[#212824] border border-[#4a5d51] text-[#9ab39d] text-xs">突出</button>
+                            <button type="button" onclick="insertTextFormat('dl-desc','num')" class="px-2.5 py-1 rounded bg-[#212824] border border-[#4a5d51] text-[#9ab39d] text-xs">1. 編號</button>
+                        </div>
+                        <textarea id="dl-desc" rows="2" placeholder="檔案說明（支援換行與上方格式按鈕）" class="sage-input w-full px-3 py-2 rounded-lg text-sm"></textarea>
+                        <button type="submit" class="px-4 py-2 rounded-lg bg-[#7f9b82] text-[#181f1b] font-bold text-sm">上傳檔案</button>
+                    </form>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm border-collapse text-[#d6e0d8]">
+                            <thead><tr class="bg-[#181f1b] text-[#9ab39d] text-left"><th class="p-2.5">標題</th><th class="p-2.5">說明</th><th class="p-2.5">檔名</th><th class="p-2.5">操作</th></tr></thead>
+                            <tbody id="admin-files-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 後台 4: 投稿完成回報資料 -->
+                <div id="admin-sub-reports" class="admin-sub-panel hidden space-y-4">
+                    <div class="bg-[#181f1b] border border-[#35423a] rounded-xl p-4 space-y-2">
+                        <div class="flex items-center justify-between flex-wrap gap-2">
+                            <h3 class="font-bold text-sm text-[#9ab39d]">編輯前台「上傳說明與注意事項」</h3>
+                            <div class="flex gap-2">
+                                <button type="button" onclick="insertTextFormat('report-notice-input','bold')" class="px-2.5 py-1 rounded bg-[#212824] border border-[#4a5d51] text-[#9ab39d] text-xs font-bold">B 粗體</button>
+                                <button type="button" onclick="insertTextFormat('report-notice-input','mark')" class="px-2.5 py-1 rounded bg-[#212824] border border-[#4a5d51] text-[#9ab39d] text-xs">突出</button>
+                                <button type="button" onclick="insertTextFormat('report-notice-input','num')" class="px-2.5 py-1 rounded bg-[#212824] border border-[#4a5d51] text-[#9ab39d] text-xs">1. 編號</button>
+                            </div>
+                        </div>
+                        <textarea id="report-notice-input" rows="3" class="sage-input w-full px-3 py-2 rounded-lg text-sm"></textarea>
+                        <button onclick="saveReportNotice()" class="px-4 py-1.5 rounded-lg bg-[#7f9b82] text-[#181f1b] font-bold text-sm">儲存說明</button>
+                    </div>
+                    <p class="text-sm font-bold text-[#e6ede7]">共 <span id="reports-count" class="text-[#9ab39d]">0</span> 筆回報</p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm border-collapse text-[#d6e0d8]">
+                            <thead><tr class="bg-[#181f1b] text-[#9ab39d] text-left"><th class="p-2.5">學號</th><th class="p-2.5">姓名</th><th class="p-2.5">檔案</th><th class="p-2.5">時間</th><th class="p-2.5">操作</th></tr></thead>
+                            <tbody id="admin-reports-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 後台 5: 研究計畫繳交資料 -->
+                <div id="admin-sub-proposals" class="admin-sub-panel hidden space-y-4">
+                    <p class="text-sm font-bold text-[#e6ede7]">共 <span id="proposals-count" class="text-[#9ab39d]">0</span> 筆繳交</p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm border-collapse text-[#d6e0d8]">
+                            <thead><tr class="bg-[#181f1b] text-[#9ab39d] text-left"><th class="p-2.5">學號</th><th class="p-2.5">姓名</th><th class="p-2.5">檔案</th><th class="p-2.5">時間</th><th class="p-2.5">操作</th></tr></thead>
+                            <tbody id="admin-proposals-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 後台 6: 檢核作業 -->
+                <div id="admin-sub-checklist" class="admin-sub-panel hidden space-y-4">
+                    <div class="flex flex-wrap gap-2 justify-between items-center">
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="addManualStudent()" class="px-3 py-1.5 rounded-lg bg-[#7f9b82] text-[#181f1b] font-bold text-xs"><i class="fa-solid fa-plus mr-1"></i>新增學生</button>
+                            <button onclick="saveAllChecklist()" class="px-3.5 py-1.5 rounded-lg bg-[#5e7d63] hover:bg-[#7f9b82] text-[#e6ede7] hover:text-[#181f1b] font-bold text-xs transition"><i class="fa-solid fa-floppy-disk mr-1"></i>儲存變更</button>
+                            <label class="px-3 py-1.5 rounded-lg border border-[#7f9b82] text-[#9ab39d] text-xs cursor-pointer"><i class="fa-solid fa-file-import mr-1"></i>上傳 Excel/CSV<input type="file" accept=".xlsx,.xls,.csv" class="hidden" onchange="importChecklistFile(event)"></label>
+                        </div>
+                        <button onclick="exportChecklistExcel()" class="px-3.5 py-1.5 rounded-lg bg-[#4d6954] text-[#e6ede7] text-xs font-medium"><i class="fa-solid fa-file-excel mr-1"></i>下載 Excel 檔</button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs border-collapse text-[#d6e0d8]">
+                            <thead>
+                                <tr class="bg-[#181f1b] text-[#9ab39d] text-left">
+                                    <th class="p-2">系級</th><th class="p-2">學號</th><th class="p-2">姓名</th><th class="p-2">身分證字號</th><th class="p-2">E-mail</th><th class="p-2">指導老師</th>
+                                    <th class="p-2 text-center">雇用表</th><th class="p-2 text-center">投稿資料</th><th class="p-2 text-center">研究報告</th><th class="p-2 text-center">指導評量表</th><th class="p-2 text-center">通過國科會</th><th class="p-2">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-checklist-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 編輯作業時程彈窗 -->
+    <div id="edit-schedule-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+        <div class="bg-[#212824] border border-[#4a5d51] rounded-2xl p-6 max-w-lg w-full shadow-2xl space-y-3">
+            <h3 class="text-lg font-bold text-[#e6ede7]">編輯作業時程節點</h3>
+            <input id="edit-sch-id" type="hidden">
+            <div class="grid sm:grid-cols-2 gap-3 items-center">
+                <input id="edit-sch-date" type="date" class="sage-input px-3 py-2 rounded-lg text-sm">
+                <label class="flex items-center gap-2 text-sm text-[#cdd9cf]"><input id="edit-sch-deadline" type="checkbox" class="accent-[#7f9b82]"> 日期後加上「截止」</label>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+                <select id="edit-sch-link1" class="sage-input px-3 py-2 rounded-lg text-sm">
+                    <option value="">連結站內頁面 1 (選填)</option>
+                    <option value="teacher">教師申請</option>
+                    <option value="downloads">下載專區</option>
+                    <option value="report">投稿完成回報</option>
+                    <option value="proposal">研究計畫繳交</option>
+                </select>
+                <select id="edit-sch-link2" class="sage-input px-3 py-2 rounded-lg text-sm">
+                    <option value="">連結站內頁面 2 (選填)</option>
+                    <option value="teacher">教師申請</option>
+                    <option value="downloads">下載專區</option>
+                    <option value="report">投稿完成回報</option>
+                    <option value="proposal">研究計畫繳交</option>
+                </select>
+            </div>
+            <textarea id="edit-sch-content" rows="4" class="sage-input w-full px-3 py-2 rounded-lg text-sm"></textarea>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="document.getElementById('edit-schedule-modal').classList.add('hidden')" class="px-4 py-2 rounded-lg border border-[#4a5d51] text-[#cdd9cf] text-sm">取消</button>
+                <button onclick="saveEditedSchedule()" class="px-4 py-2 rounded-lg bg-[#7f9b82] text-[#181f1b] text-sm font-bold">儲存變更</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 編輯教師申請資料彈窗 -->
+    <div id="edit-ta-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+        <div class="bg-[#212824] border border-[#4a5d51] rounded-2xl p-6 max-w-2xl w-full shadow-2xl space-y-3 max-h-[90vh] overflow-y-auto">
+            <h3 class="text-lg font-bold text-[#e6ede7]">編輯教師申請資料</h3>
+            <input id="edit-ta-id" type="hidden">
+            <div class="grid sm:grid-cols-2 gap-3">
+                <div><label class="block text-xs text-[#9ab39d] mb-1">系級</label><input id="edit-ta-class" type="text" class="sage-input w-full px-3 py-2 rounded-lg text-sm"></div>
+                <div><label class="block text-xs text-[#9ab39d] mb-1">學號</label><input id="edit-ta-sid" type="text" class="sage-input w-full px-3 py-2 rounded-lg text-sm"></div>
+                <div><label class="block text-xs text-[#9ab39d] mb-1">學生姓名</label><input id="edit-ta-sname" type="text" class="sage-input w-full px-3 py-2 rounded-lg text-sm"></div>
+                <div><label class="block text-xs text-[#9ab39d] mb-1">學生 E-mail</label><input id="edit-ta-semail" type="email" class="sage-input w-full px-3 py-2 rounded-lg text-sm"></div>
+                <div><label class="block text-xs text-[#9ab39d] mb-1">指導老師</label><input id="edit-ta-tname" type="text" class="sage-input w-full px-3 py-2 rounded-lg text-sm"></div>
+                <div><label class="block text-xs text-[#9ab39d] mb-1">老師 E-mail</label><input id="edit-ta-temail" type="email" class="sage-input w-full px-3 py-2 rounded-lg text-sm"></div>
+            </div>
+            <div><label class="block text-xs text-[#9ab39d] mb-1">老師系所</label><input id="edit-ta-dept" type="text" class="sage-input w-full px-3 py-2 rounded-lg text-sm"></div>
+            <div><label class="block text-xs text-[#9ab39d] mb-1">研究計畫概述</label><textarea id="edit-ta-summary" rows="4" class="sage-input w-full px-3 py-2 rounded-lg text-sm"></textarea></div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="document.getElementById('edit-ta-modal').classList.add('hidden')" class="px-4 py-2 rounded-lg border border-[#4a5d51] text-[#cdd9cf] text-sm">取消</button>
+                <button onclick="saveEditedTeacherApp()" class="px-4 py-2 rounded-lg bg-[#7f9b82] text-[#181f1b] text-sm font-bold">儲存變更</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 編輯下載專區檔案彈窗 -->
+    <div id="edit-download-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+        <div class="bg-[#212824] border border-[#4a5d51] rounded-2xl p-6 max-w-lg w-full shadow-2xl space-y-3">
+            <h3 class="text-lg font-bold text-[#e6ede7]">編輯下載專區檔案</h3>
+            <input id="edit-dl-id" type="hidden">
+            <div>
+                <label class="block text-xs text-[#9ab39d] mb-1">檔案標題</label>
+                <input id="edit-dl-title" type="text" required class="sage-input w-full px-3 py-2 rounded-lg text-sm">
+            </div>
+            <div>
+                <label class="block text-xs text-[#9ab39d] mb-1">替換檔案（選填，不選則保留原檔）</label>
+                <div class="flex items-center gap-2">
+                    <label class="px-3 py-1.5 rounded-lg border border-[#7f9b82] text-[#9ab39d] hover:bg-[#181f1b] text-xs cursor-pointer inline-flex items-center gap-1.5 shrink-0 transition">
+                        <i class="fa-solid fa-file-arrow-up"></i>選擇新檔案
+                        <input id="edit-dl-file" type="file" class="hidden" onchange="updateUploadLabel(this,'edit-dl-current-file','保留原檔案')">
+                    </label>
+                    <span id="edit-dl-current-file" class="text-xs text-[#7f9b82] truncate"></span>
+                </div>
+            </div>
+            <div class="flex gap-2">
+                <button type="button" onclick="insertTextFormat('edit-dl-desc','bold')" class="px-2.5 py-1 rounded bg-[#181f1b] border border-[#4a5d51] text-[#9ab39d] text-xs font-bold">B 粗體</button>
+                <button type="button" onclick="insertTextFormat('edit-dl-desc','mark')" class="px-2.5 py-1 rounded bg-[#181f1b] border border-[#4a5d51] text-[#9ab39d] text-xs">突出</button>
+                <button type="button" onclick="insertTextFormat('edit-dl-desc','num')" class="px-2.5 py-1 rounded bg-[#181f1b] border border-[#4a5d51] text-[#9ab39d] text-xs">1. 編號</button>
+            </div>
+            <textarea id="edit-dl-desc" rows="4" placeholder="檔案說明" class="sage-input w-full px-3 py-2 rounded-lg text-sm"></textarea>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="document.getElementById('edit-download-modal').classList.add('hidden')" class="px-4 py-2 rounded-lg border border-[#4a5d51] text-[#cdd9cf] text-sm">取消</button>
+                <button onclick="saveEditedDownload()" class="px-4 py-2 rounded-lg bg-[#7f9b82] text-[#181f1b] text-sm font-bold">儲存變更</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 頁尾 -->
+    <footer class="bg-[#181f1b] border-t border-[#313d35] py-5 text-center text-xs sm:text-sm text-[#9ab39d]">
+        高等教育深耕計畫──獎助學金 © 2026
+    </footer>
+
+    <!-- Toast 提示 -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-[#2a342e] border border-[#7f9b82] text-[#e6ede7] text-sm shadow-lg"></div>
+
+    <script>
+        const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbzb0uh3wCiDbkqky6m_HFG3Tp35JvZYi32ZxwjiVWe64iuJ8UAZ-GkEJkQT3yRnKika_w/exec';
+        const DB_NAME = 'NPTUResearchPilotDB';
+        const DB_VERSION = 5;
+        let db;
+
+        const DEFAULT_SCHEDULES = [
+            { id: 'sch-1', order: 1, date: '2026-11-27', isDeadline: true, content: '開放教師申請本方案', link1: 'teacher', link2: '' },
+            { id: 'sch-2', order: 2, date: '2026-12-14', isDeadline: false, content: '審核結果通知', link1: '', link2: '' },
+            { id: 'sch-3', order: 3, date: '', isDeadline: false, content: '投稿國科會補助大專學生研究計畫\n※請務必注意<a href="https://ads.nptu.edu.tw/index.php" target="_blank" class="underline text-[#9ab39d] font-semibold">學術發展組</a>公告', link1: '', link2: '' },
+            { id: 'sch-4', order: 4, date: '2027-02-19', isDeadline: true, content: '1. 繳交獎助型兼任助理相關文件《紙本》\n2. 投稿完成回報\n3. 研究計畫繳交', link1: 'report', link2: 'proposal' },
+            { id: 'sch-5', order: 5, date: '2027-05-03', isDeadline: true, content: '繳交學習計畫指導評量表《紙本》', link1: '', link2: '' }
+        ];
+
+        const DEFAULT_GUIDELINES = `補助對象：114學年度(民國114年8月起) 在學之日間學制大學部二年級與三年級學生，且115學年度(民國115年7月~116年2月) 仍在學。【不含陸生】
+申請時間：即日起~114年10月31日 (星期五)
+補助條件：
+1. 學生已獲得指導教授承諾指導，並進行相關專題研究。
+2. 該生後續須申請國科會115年度補助大專學生研究計畫 ，115年2月需提供申請完成資訊與研究計畫申請書電子檔 (投稿完成畫面或投稿E-mail確認通知) 。
+3. 114-1學期結束 (115/1/31)前須提供「研究計畫報告」, 115/4/2前繳交「指導評量表」。
+4. 每位教師每年可提送2位學生參與本方案 (需為不同研究計畫)，每位學生以補助1案為原則。
+補助內容：
+1. 每案補助研究學習獎助金以每月6,000元為上限，補助2個月 (預計僱用期間為115年2月1日~3月31日)；本院得依實際申請件數、研究計畫內容及當年度獲教育部補助款之金額調整分配。
+2. 預計11月初寄發結果通知，申請師生如獲補助，敬請後續配合提供兼任助理【獎助型】相關僱用資料及文件。
+※本表由指導教師填寫 (後續須填寫學生及研究計畫資訊)※`;
+
+        const DEFAULT_REPORT_NOTICE = `請上傳國科會「投稿完成畫面截圖」或「投稿E-mail確認通知」電子檔。
+檔名建議格式：學號_姓名_投稿證明。`;
+
+        const DEFAULT_EMAIL_TEMPLATE = {
+            subject: '【大專生專題研究前導型方案】已收到您的申請資料',
+            body: `{teacherName} 老師，您好：\n本院已收到您的「大專生專題研究前導型方案」申請資料，請靜候審查通知。\n以下是您填寫的資料，如有錯誤請來信更正：\n{details}\n\n國立屏東大學資訊學院 敬啟`
+        };
+
+        const PAGE_LABELS = {
+            teacher: '教師申請',
+            teachers: '教師申請',
+            downloads: '下載專區',
+            download: '下載專區',
+            report: '投稿完成回報',
+            reports: '投稿完成回報',
+            proposal: '研究計畫繳交',
+            proposals: '研究計畫繳交'
+        };
+        const PAGE_KEY_MAP = {
+            teachers: 'teacher',
+            download: 'downloads',
+            reports: 'report',
+            proposals: 'proposal'
+        };
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            setTimeout(() => el.classList.add('hidden'), 2600);
+        }
+        function switchTab(id) {
+            id = PAGE_KEY_MAP[id] || id;
+            const panel = document.getElementById('tab-' + id);
+            if (!panel) return;
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            panel.classList.add('active');
+            const btn = document.querySelector(`.nav-btn[data-tab="${id}"]`);
+            if (btn) btn.classList.add('active');
+            if (id === 'schedule') renderTimeline();
+            if (id === 'teacher') renderTeacherApplyAvailability();
+            if (id === 'downloads') renderFrontendDownloads();
+        }
+        function blobToDataURL(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = () => reject(reader.error);
+                reader.readAsDataURL(file);
+            });
+        }
+        function updateUploadLabel(input, labelId, fallback) {
+            const el = document.getElementById(labelId);
+            if (el) el.textContent = input.files.length ? '已選擇：' + input.files[0].name : fallback;
+        }
+        function insertTextFormat(id, type) {
+            const ta = document.getElementById(id);
+            const s = ta.selectionStart, e = ta.selectionEnd;
+            const before = ta.value.substring(0, s);
+            const sel = ta.value.substring(s, e);
+            const after = ta.value.substring(e);
+            let rep = sel;
+
+            if (type === 'bold') {
+                rep = `**${sel || '文字'}**`;
+            } else if (type === 'mark') {
+                rep = `==${sel || '文字'}==`;
+            } else if (type === 'num') {
+                const matches = [...before.matchAll(/^\s*(\d+)\.\s/gm)];
+                const nextNum = matches.length ? parseInt(matches[matches.length - 1][1], 10) + 1 : 1;
+                if (sel && sel.includes('\n')) {
+                    let n = nextNum;
+                    rep = sel.split('\n').map(line => line.trim() ? `${n++}. ${line.replace(/^\d+\.\s*/, '')}` : line).join('\n');
+                } else {
+                    const needNewline = before.length > 0 && !before.endsWith('\n') ? '\n' : '';
+                    rep = `${needNewline}${nextNum}. ${sel}`;
+                }
+            }
+
+            ta.value = before + rep + after;
+            const cursorPos = before.length + rep.length;
+            ta.setSelectionRange(cursorPos, cursorPos);
+            ta.focus();
+        }
+        function formatRichText(text) {
+            return (text || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+                .replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-[#edf2ee]">$1</strong>')
+                .replace(/==(.*?)==/g, '<mark class="bg-[#3b4d41] text-[#e6ede7] px-1 rounded">$1</mark>');
+        }
+
+        // IndexedDB
+        function initDB() {
+            return new Promise((resolve, reject) => {
+                const req = indexedDB.open(DB_NAME, DB_VERSION);
+                req.onupgradeneeded = e => {
+                    const d = e.target.result;
+                    ['downloads','reports','proposals','schedules','teacherApps','checklist'].forEach(s => {
+                        if (!d.objectStoreNames.contains(s)) d.createObjectStore(s, { keyPath: 'id' });
+                    });
+                };
+                req.onsuccess = async e => {
+                    db = e.target.result;
+                    const sch = await dbGetAll('schedules');
+                    if (!sch.length) {
+                        for (const item of DEFAULT_SCHEDULES) await dbPut('schedules', item, false);
+                    }
+                    resolve();
+                };
+                req.onerror = e => reject(e);
+            });
+        }
+        function dbGetAll(store) {
+            return new Promise(res => {
+                const tx = db.transaction(store, 'readonly');
+                const r = tx.objectStore(store).getAll();
+                r.onsuccess = () => res(r.result || []);
+                r.onerror = () => res([]);
+            });
+        }
+        function dbPut(store, item, sync = true) {
+            return new Promise(res => {
+                const tx = db.transaction(store, 'readwrite');
+                tx.objectStore(store).put(item);
+                tx.oncomplete = () => {
+                    if (sync && GAS_API_URL) {
+                        fetch(GAS_API_URL, { method: 'POST', body: JSON.stringify({ action: 'put', store, item }) }).catch(() => {});
+                    }
+                    res();
+                };
+            });
+        }
+        function dbDelete(store, id) {
+            return new Promise(res => {
+                const tx = db.transaction(store, 'readwrite');
+                tx.objectStore(store).delete(id);
+                tx.oncomplete = () => {
+                    if (GAS_API_URL) {
+                        fetch(GAS_API_URL, { method: 'POST', body: JSON.stringify({ action: 'delete', store, id }) }).catch(() => {});
+                    }
+                    res();
+                };
+            });
+        }
+
+        // GAS 雲端同步讀取
+        async function syncFromGAS() {
+            try {
+                const res = await fetch(GAS_API_URL + '?action=getAll');
+                const json = await res.json();
+                if (json.status === 'ok' && json.data) {
+                    const d = json.data;
+                    for (const store of ['schedules','teacherApps','downloads','reports','proposals','checklist']) {
+                        if (Array.isArray(d[store]) && d[store].length > 0) {
+                            for (const item of d[store]) await dbPut(store, item, false);
+                        }
+                    }
+                    if (d.settings) {
+                        if (d.settings.teacherGuidelines) localStorage.setItem('teacherGuidelines', d.settings.teacherGuidelines);
+                        if (d.settings.reportNotice) localStorage.setItem('reportNotice', d.settings.reportNotice);
+                        if (d.settings.teacherSettings) localStorage.setItem('teacherSettings', d.settings.teacherSettings);
+                        if (d.settings.teacherEmailTemplate) localStorage.setItem('teacherEmailTemplate', d.settings.teacherEmailTemplate);
+                    }
+                    renderTimeline();
+                    renderTeacherApplyAvailability();
+                    renderFrontendDownloads();
+                }
+            } catch (e) {}
+        }
+
+        // 作業時程橫式交錯時間線
+        async function renderTimeline() {
+            const list = (await dbGetAll('schedules')).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+            const container = document.getElementById('timeline-container');
+            if (!container) return;
+            const itemsHtml = list.map((item, idx) => {
+                const isTop = idx % 2 === 0;
+                const deadlineVal = item.isDeadline ?? item.deadline ?? item.showDeadline;
+                const isDeadline = deadlineVal === true || String(deadlineVal).toLowerCase() === 'true' || deadlineVal === '是' || deadlineVal === 1 || deadlineVal === '1';
+                const dateLabel = item.date
+                    ? `${item.date}${isDeadline ? ' <span class="text-[11px] px-1.5 py-0.5 rounded bg-[#3b392c] text-[#e0ce9d] ml-1">截止</span>' : ''}`
+                    : '';
+                const btns = [item.link1, item.link2].filter(Boolean).map(l => {
+                    const target = PAGE_KEY_MAP[l] || l;
+                    return `<button onclick="switchTab('${target}')" class="mt-2 mr-1.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#7f9b82] text-[#181f1b] font-bold text-xs hover:bg-[#9ab39d]">${PAGE_LABELS[l] || l} <i class="fa-solid fa-arrow-right text-[10px]"></i></button>`;
+                }).join('');
+                const card = `<div class="w-[198px] bg-[#181f1b] border border-[#3d4d43] rounded-xl p-3 shadow-md text-left hover:border-[#7f9b82]/70 transition">
+                    ${dateLabel ? `<div class="text-xs font-bold text-[#e6ede7] mb-1">${dateLabel}</div>` : ''}
+                    <div class="text-xs text-[#cdd9cf] leading-relaxed whitespace-pre-line">${item.content}</div>
+                    <div>${btns}</div>
+                </div>`;
+                return `
+                <div class="relative flex flex-col items-center w-[206px] shrink-0">
+                    <div class="h-[200px] flex flex-col items-center justify-end pb-0.5">
+                        ${isTop ? `${card}<div class="w-px h-4 bg-[#7f9b82]/80 shadow-[0_0_5px_rgba(154,179,157,0.45)]"></div>` : ''}
+                    </div>
+                    <div class="relative z-10 w-7 h-7 rounded-full bg-[#7f9b82] text-[#181f1b] font-bold text-xs flex items-center justify-center border-[3px] border-[#212824] timeline-node-glow">${idx + 1}</div>
+                    <div class="h-[200px] flex flex-col items-center justify-start pt-0.5">
+                        ${!isTop ? `<div class="w-px h-4 bg-[#7f9b82]/80 shadow-[0_0_5px_rgba(154,179,157,0.45)]"></div>${card}` : ''}
+                    </div>
+                </div>`;
+            }).join('');
+            container.innerHTML = `<div class="relative inline-flex items-center px-4 min-w-full justify-center overflow-y-hidden">
+                <div class="absolute left-4 right-4 top-1/2 -translate-y-1/2 h-[2px] rounded-full timeline-stream"></div>
+                ${itemsHtml}
+            </div>`;
+        }
+
+        // 教師申請
+        function getTeacherSettings() {
+            try {
+                return JSON.parse(localStorage.getItem('teacherSettings')) || { openDate: '', closeDate: '', forceClosed: true, closedMsg: '本方案申請已截止' };
+            } catch { return { openDate: '', closeDate: '', forceClosed: true, closedMsg: '本方案申請已截止' }; }
+        }
+        function renderTeacherApplyAvailability() {
+            document.getElementById('teacher-guidelines-display').textContent = localStorage.getItem('teacherGuidelines') || DEFAULT_GUIDELINES;
+            document.getElementById('report-notice-display').innerHTML = formatRichText(localStorage.getItem('reportNotice') || DEFAULT_REPORT_NOTICE);
+            const s = getTeacherSettings();
+            const today = new Date().toISOString().slice(0, 10);
+            const closed = s.forceClosed || (s.openDate && today < s.openDate) || (s.closeDate && today > s.closeDate);
+            document.getElementById('teacher-closed-banner').classList.toggle('hidden', !closed);
+            document.getElementById('teacher-success-banner').classList.add('hidden');
+            document.getElementById('teacher-apply-form').classList.toggle('hidden', closed);
+            document.getElementById('teacher-closed-message').textContent = s.closedMsg || '本方案申請已截止';
+        }
+        function getTeacherEmailTemplate() {
+            try {
+                return JSON.parse(localStorage.getItem('teacherEmailTemplate')) || DEFAULT_EMAIL_TEMPLATE;
+            } catch { return DEFAULT_EMAIL_TEMPLATE; }
+        }
+        function sendApplicationEmails(teacherName, teacherEmail, dept, students) {
+            if (!GAS_API_URL) return;
+            const tpl = getTeacherEmailTemplate();
+            students.forEach(st => {
+                const detailsText =
+`------------------------
+指導老師：${teacherName}
+老師系所：${dept}
+老師 E-mail：${teacherEmail}
+學生系級：${st.studentClass}
+學生學號：${st.studentId}
+學生姓名：${st.studentName}
+學生 E-mail：${st.studentEmail}
+研究計畫概述：${st.summary}
+------------------------`;
+                const subject = (tpl.subject || DEFAULT_EMAIL_TEMPLATE.subject)
+                    .replace(/\{teacherName\}/g, teacherName)
+                    .replace(/\{studentName\}/g, st.studentName)
+                    .replace(/\{studentId\}/g, st.studentId);
+                const body = (tpl.body || DEFAULT_EMAIL_TEMPLATE.body)
+                    .replace(/\{teacherName\}/g, teacherName)
+                    .replace(/\{studentName\}/g, st.studentName)
+                    .replace(/\{studentId\}/g, st.studentId)
+                    .replace(/\{details\}/g, detailsText);
+                const recipients = [teacherEmail, st.studentEmail].filter(Boolean).join(',');
+                fetch(GAS_API_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({ action: 'sendEmail', to: recipients, subject, body })
+                }).catch(() => {});
+            });
+        }
+        function toggleOtherDept(show) {
+            const el = document.getElementById('ta-dept-other');
+            el.classList.toggle('hidden', !show);
+            el.required = show;
+        }
+        function toggleSecondStudent(show) {
+            document.getElementById('ta-s2-block').classList.toggle('hidden', !show);
+            ['ta-s2-class','ta-s2-id','ta-s2-name','ta-s2-email','ta-s2-summary'].forEach(id => document.getElementById(id).required = show);
+        }
+        async function handleTeacherApply(e) {
+            e.preventDefault();
+            const deptRadio = document.querySelector('input[name="ta-dept"]:checked');
+            const dept = deptRadio.value === '其他' ? document.getElementById('ta-dept-other').value.trim() : deptRadio.value;
+            const base = {
+                teacherName: document.getElementById('ta-teacher-name').value.trim(),
+                teacherEmail: document.getElementById('ta-teacher-email').value.trim(),
+                dept,
+                createdAt: new Date().toLocaleString('zh-TW')
+            };
+            const now = Date.now();
+            const submittedStudents = [];
+            const s1 = {
+                ...base, id: `ta-${now}-1`,
+                studentClass: document.getElementById('ta-s1-class').value.trim(),
+                studentId: document.getElementById('ta-s1-id').value.trim().toUpperCase(),
+                studentName: document.getElementById('ta-s1-name').value.trim(),
+                studentEmail: document.getElementById('ta-s1-email').value.trim(),
+                summary: document.getElementById('ta-s1-summary').value.trim()
+            };
+            await dbPut('teacherApps', s1);
+            submittedStudents.push(s1);
+            if (document.getElementById('ta-has-s2').checked && document.getElementById('ta-s2-id').value.trim()) {
+                const s2 = {
+                    ...base, id: `ta-${now}-2`,
+                    studentClass: document.getElementById('ta-s2-class').value.trim(),
+                    studentId: document.getElementById('ta-s2-id').value.trim().toUpperCase(),
+                    studentName: document.getElementById('ta-s2-name').value.trim(),
+                    studentEmail: document.getElementById('ta-s2-email').value.trim(),
+                    summary: document.getElementById('ta-s2-summary').value.trim()
+                };
+                await dbPut('teacherApps', s2);
+                submittedStudents.push(s2);
+            }
+            sendApplicationEmails(base.teacherName, base.teacherEmail, dept, submittedStudents);
+            e.target.reset();
+            toggleSecondStudent(false);
+            toggleOtherDept(false);
+            document.getElementById('teacher-apply-form').classList.add('hidden');
+            document.getElementById('teacher-success-banner').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast('申請資料已送出！');
+        }
+
+        // 下載專區
+        async function renderFrontendDownloads() {
+            const list = await dbGetAll('downloads');
+            const box = document.getElementById('frontend-downloads-list');
+            if (!box) return;
+            box.innerHTML = list.length ? list.map(f => {
+                const href = f.fileUrl || f.dataUrl || '#';
+                return `<div class="border border-[#35423a] rounded-xl p-4 bg-[#181f1b] flex flex-col justify-between gap-3">
+                    <div>
+                        <h3 class="font-bold text-[#e6ede7]">${f.title}</h3>
+                        <p class="text-sm text-[#cdd9cf] whitespace-pre-line mt-1">${formatRichText(f.desc)}</p>
+                    </div>
+                    <a href="${href}" target="_blank" download="${f.fileName || ''}" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#7f9b82] text-[#181f1b] font-bold text-sm hover:bg-[#9ab39d]"><i class="fa-solid fa-download"></i>下載檔案</a>
+                </div>`;
+            }).join('') : '<p class="text-sm text-[#9ab39d]">目前尚無上架檔案。</p>';
+        }
+
+        // 投稿回報 & 研究計畫
+        async function handleSubmissionReport(e) {
+            e.preventDefault();
+            const f = document.getElementById('rep-file').files[0];
+            const dataUrl = await blobToDataURL(f);
+            await dbPut('reports', {
+                id: 'rep-' + Date.now(),
+                studentId: document.getElementById('rep-sid').value.trim().toUpperCase(),
+                name: document.getElementById('rep-name').value.trim(),
+                fileName: f.name, dataUrl,
+                createdAt: new Date().toLocaleString('zh-TW')
+            });
+            e.target.reset();
+            document.getElementById('rep-file-label').textContent = '點擊此處選擇檔案或拖曳上傳';
+            showToast('投稿完成回報已送出！');
+        }
+        async function handleProposalUpload(e) {
+            e.preventDefault();
+            const f = document.getElementById('prop-file').files[0];
+            const dataUrl = await blobToDataURL(f);
+            await dbPut('proposals', {
+                id: 'prop-' + Date.now(),
+                studentId: document.getElementById('prop-sid').value.trim().toUpperCase(),
+                name: document.getElementById('prop-name').value.trim(),
+                fileName: f.name, dataUrl,
+                createdAt: new Date().toLocaleString('zh-TW')
+            });
+            e.target.reset();
+            document.getElementById('prop-file-label').textContent = '點擊此處選擇研究計畫電子檔';
+            showToast('研究計畫已成功繳交！');
+        }
+
+        // 管理者後台
+        function openAdminTab() {
+            switchTab('admin');
+            const logged = sessionStorage.getItem('isAdmin') === '1';
+            document.getElementById('admin-login-box').classList.toggle('hidden', logged);
+            document.getElementById('admin-dashboard').classList.toggle('hidden', !logged);
+            if (logged) switchAdminSubTab('schedule');
+        }
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            if (document.getElementById('admin-user').value === 'yayun' && document.getElementById('admin-pass').value === '780810') {
+                sessionStorage.setItem('isAdmin', '1');
+                openAdminTab();
+                showToast('登入成功');
+            } else { showToast('帳號或密碼錯誤'); }
+        }
+        function handleAdminLogout() { sessionStorage.removeItem('isAdmin'); openAdminTab(); }
+        function switchAdminSubTab(sub) {
+            document.querySelectorAll('.admin-subtab').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.admin-sub-panel').forEach(p => p.classList.add('hidden'));
+            document.querySelector(`.admin-subtab[data-sub="${sub}"]`).classList.add('active');
+            document.getElementById('admin-sub-' + sub).classList.remove('hidden');
+            if (sub === 'schedule') renderAdminSchedule();
+            if (sub === 'teacher') renderAdminTeacher();
+            if (sub === 'files') renderAdminFiles();
+            if (sub === 'reports') renderAdminSubmissions('reports');
+            if (sub === 'proposals') renderAdminSubmissions('proposals');
+            if (sub === 'checklist') renderAdminChecklist();
+        }
+
+        // 後台 1: 時程管理
+        async function renderAdminSchedule() {
+            const list = (await dbGetAll('schedules')).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+            document.getElementById('admin-schedule-tbody').innerHTML = list.map((s, i) => `
+                <tr class="border-b border-[#313d35]">
+                    <td class="p-2 whitespace-nowrap">
+                        <button onclick="moveSchedule('${s.id}',-1)" class="px-1.5 py-0.5 border border-[#4a5d51] rounded text-xs text-[#9ab39d]" ${i===0?'disabled':''}><i class="fa-solid fa-arrow-up"></i></button>
+                        <button onclick="moveSchedule('${s.id}',1)" class="px-1.5 py-0.5 border border-[#4a5d51] rounded text-xs text-[#9ab39d]" ${i===list.length-1?'disabled':''}><i class="fa-solid fa-arrow-down"></i></button>
+                    </td>
+                    <td class="p-2 whitespace-nowrap">${s.date || '未定'}${s.isDeadline ? ' (截止)' : ''}</td>
+                    <td class="p-2 whitespace-pre-line">${s.content}</td>
+                    <td class="p-2 whitespace-nowrap space-x-1">
+                        <button onclick="openEditSchedule('${s.id}')" class="px-2 py-1 rounded bg-[#2d3831] text-[#9ab39d] text-xs">編輯</button>
+                        <button onclick="deleteSchedule('${s.id}')" class="px-2 py-1 rounded bg-[#3b2828] text-[#e09d9d] text-xs">刪除</button>
+                    </td>
+                </tr>`).join('');
+        }
+        async function addScheduleNode(e) {
+            e.preventDefault();
+            const list = await dbGetAll('schedules');
+            await dbPut('schedules', {
+                id: 'sch-' + Date.now(), order: list.length + 1,
+                date: document.getElementById('sch-date').value,
+                isDeadline: document.getElementById('sch-deadline').checked,
+                content: document.getElementById('sch-content').value.trim(),
+                link1: document.getElementById('sch-link1').value,
+                link2: document.getElementById('sch-link2').value
+            });
+            e.target.reset(); renderAdminSchedule(); renderTimeline(); showToast('已新增節點');
+        }
+        async function moveSchedule(id, dir) {
+            const list = (await dbGetAll('schedules')).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+            const idx = list.findIndex(x => x.id === id), target = idx + dir;
+            if (target < 0 || target >= list.length) return;
+            [list[idx], list[target]] = [list[target], list[idx]];
+            for (let i = 0; i < list.length; i++) { list[i].order = i + 1; await dbPut('schedules', list[i]); }
+            renderAdminSchedule(); renderTimeline();
+        }
+        async function openEditSchedule(id) {
+            const list = await dbGetAll('schedules');
+            const s = list.find(x => x.id === id);
+            if (!s) return;
+            document.getElementById('edit-sch-id').value = s.id;
+            document.getElementById('edit-sch-date').value = s.date || '';
+            document.getElementById('edit-sch-deadline').checked = !!s.isDeadline;
+            document.getElementById('edit-sch-link1').value = s.link1 || '';
+            document.getElementById('edit-sch-link2').value = s.link2 || '';
+            document.getElementById('edit-sch-content').value = s.content || '';
+            document.getElementById('edit-schedule-modal').classList.remove('hidden');
+        }
+        async function saveEditedSchedule() {
+            const id = document.getElementById('edit-sch-id').value;
+            const list = await dbGetAll('schedules');
+            const s = list.find(x => x.id === id);
+            if (!s) return;
+            s.date = document.getElementById('edit-sch-date').value;
+            s.isDeadline = document.getElementById('edit-sch-deadline').checked;
+            s.link1 = document.getElementById('edit-sch-link1').value;
+            s.link2 = document.getElementById('edit-sch-link2').value;
+            s.content = document.getElementById('edit-sch-content').value.trim();
+            await dbPut('schedules', s);
+            document.getElementById('edit-schedule-modal').classList.add('hidden');
+            renderAdminSchedule(); renderTimeline(); showToast('節點已更新');
+        }
+        async function deleteSchedule(id) { await dbDelete('schedules', id); renderAdminSchedule(); renderTimeline(); }
+
+        // 後台 2: 教師申請資料（含每列編輯功能）
+        async function renderAdminTeacher() {
+            const s = getTeacherSettings();
+            document.getElementById('ta-open-date').value = s.openDate || '';
+            document.getElementById('ta-close-date').value = s.closeDate || '';
+            document.getElementById('ta-force-closed').checked = !!s.forceClosed;
+            document.getElementById('ta-closed-msg-input').value = s.closedMsg || '本方案申請已截止';
+            document.getElementById('ta-guidelines-input').value = localStorage.getItem('teacherGuidelines') || DEFAULT_GUIDELINES;
+            const tpl = getTeacherEmailTemplate();
+            document.getElementById('ta-email-subject').value = tpl.subject || DEFAULT_EMAIL_TEMPLATE.subject;
+            document.getElementById('ta-email-body').value = tpl.body || DEFAULT_EMAIL_TEMPLATE.body;
+            const list = await dbGetAll('teacherApps');
+            document.getElementById('ta-count').textContent = list.length;
+            document.getElementById('admin-ta-tbody').innerHTML = list.map(a => `
+                <tr class="border-b border-[#313d35]">
+                    <td class="p-2">${a.studentClass}</td><td class="p-2">${a.studentId}</td><td class="p-2">${a.studentName}</td>
+                    <td class="p-2">${a.studentEmail}</td><td class="p-2">${a.teacherName}</td><td class="p-2">${a.teacherEmail}</td>
+                    <td class="p-2">${a.dept}</td><td class="p-2 max-w-[180px] truncate">${a.summary}</td><td class="p-2">${a.createdAt}</td>
+                    <td class="p-2 whitespace-nowrap space-x-1">
+                        <button onclick="openEditTeacherApp('${a.id}')" class="px-2 py-1 rounded bg-[#2d3831] text-[#9ab39d]">編輯</button>
+                        <button onclick="convertToChecklist('${a.id}')" class="px-2 py-1 rounded bg-[#7f9b82] text-[#181f1b] font-bold">轉成檢核清單</button>
+                        <button onclick="deleteTeacherApp('${a.id}')" class="px-2 py-1 rounded bg-[#3b2828] text-[#e09d9d]">刪除</button>
+                    </td>
+                </tr>`).join('');
+        }
+        async function openEditTeacherApp(id) {
+            const list = await dbGetAll('teacherApps');
+            const a = list.find(x => x.id === id);
+            if (!a) return;
+            document.getElementById('edit-ta-id').value = a.id;
+            document.getElementById('edit-ta-class').value = a.studentClass || '';
+            document.getElementById('edit-ta-sid').value = a.studentId || '';
+            document.getElementById('edit-ta-sname').value = a.studentName || '';
+            document.getElementById('edit-ta-semail').value = a.studentEmail || '';
+            document.getElementById('edit-ta-tname').value = a.teacherName || '';
+            document.getElementById('edit-ta-temail').value = a.teacherEmail || '';
+            document.getElementById('edit-ta-dept').value = a.dept || '';
+            document.getElementById('edit-ta-summary').value = a.summary || '';
+            document.getElementById('edit-ta-modal').classList.remove('hidden');
+        }
+        async function saveEditedTeacherApp() {
+            const id = document.getElementById('edit-ta-id').value;
+            const list = await dbGetAll('teacherApps');
+            const a = list.find(x => x.id === id);
+            if (!a) return;
+            a.studentClass = document.getElementById('edit-ta-class').value.trim();
+            a.studentId = document.getElementById('edit-ta-sid').value.trim().toUpperCase();
+            a.studentName = document.getElementById('edit-ta-sname').value.trim();
+            a.studentEmail = document.getElementById('edit-ta-semail').value.trim();
+            a.teacherName = document.getElementById('edit-ta-tname').value.trim();
+            a.teacherEmail = document.getElementById('edit-ta-temail').value.trim();
+            a.dept = document.getElementById('edit-ta-dept').value.trim();
+            a.summary = document.getElementById('edit-ta-summary').value.trim();
+            await dbPut('teacherApps', a);
+            document.getElementById('edit-ta-modal').classList.add('hidden');
+            renderAdminTeacher();
+            showToast('申請資料已更新');
+        }
+        function saveTeacherSettings() {
+            const val = {
+                openDate: document.getElementById('ta-open-date').value,
+                closeDate: document.getElementById('ta-close-date').value,
+                forceClosed: document.getElementById('ta-force-closed').checked,
+                closedMsg: document.getElementById('ta-closed-msg-input').value.trim() || '本方案申請已截止'
+            };
+            localStorage.setItem('teacherSettings', JSON.stringify(val));
+            fetch(GAS_API_URL, { method: 'POST', body: JSON.stringify({ action: 'saveSetting', key: 'teacherSettings', value: val }) }).catch(() => {});
+            renderTeacherApplyAvailability(); showToast('已儲存開放設定');
+        }
+        function saveTeacherGuidelines() {
+            const val = document.getElementById('ta-guidelines-input').value;
+            localStorage.setItem('teacherGuidelines', val);
+            fetch(GAS_API_URL, { method: 'POST', body: JSON.stringify({ action: 'saveSetting', key: 'teacherGuidelines', value: val }) }).catch(() => {});
+            renderTeacherApplyAvailability(); showToast('已儲存申請說明');
+        }
+        function saveTeacherEmailTemplate() {
+            const val = {
+                subject: document.getElementById('ta-email-subject').value.trim() || DEFAULT_EMAIL_TEMPLATE.subject,
+                body: document.getElementById('ta-email-body').value.trim() || DEFAULT_EMAIL_TEMPLATE.body
+            };
+            localStorage.setItem('teacherEmailTemplate', JSON.stringify(val));
+            fetch(GAS_API_URL, { method: 'POST', body: JSON.stringify({ action: 'saveSetting', key: 'teacherEmailTemplate', value: val }) }).catch(() => {});
+            showToast('已儲存自動通知信件範本');
+        }
+        async function convertToChecklist(id) {
+            const apps = await dbGetAll('teacherApps');
+            const a = apps.find(x => x.id === id);
+            if (!a) return;
+            await dbPut('checklist', {
+                id: 'chk-' + a.studentId, studentClass: a.studentClass, studentId: a.studentId, name: a.studentName,
+                idNumber: '', email: a.studentEmail, advisor: a.teacherName, hired: false, evalForm: false, passedNstc: false
+            });
+            showToast(`已將 ${a.studentName} 轉入檢核清單`);
+        }
+        async function convertAllTeacherAppsToChecklist() {
+            const apps = await dbGetAll('teacherApps');
+            for (const a of apps) await convertToChecklist(a.id);
+        }
+        async function deleteTeacherApp(id) { await dbDelete('teacherApps', id); renderAdminTeacher(); }
+
+        // 後台 3: 檔案管理（含編輯功能）
+        async function addDownloadFile(e) {
+            e.preventDefault();
+            const f = document.getElementById('dl-file').files[0];
+            if (!f) { showToast('請先選擇要上傳的檔案'); return; }
+            const dataUrl = await blobToDataURL(f);
+            await dbPut('downloads', {
+                id: 'dl-' + Date.now(), title: document.getElementById('dl-title').value.trim(),
+                desc: document.getElementById('dl-desc').value.trim(), fileName: f.name, dataUrl
+            });
+            e.target.reset();
+            document.getElementById('dl-file-label').textContent = '尚未選擇檔案';
+            renderAdminFiles(); renderFrontendDownloads(); showToast('檔案已上傳');
+        }
+        async function renderAdminFiles() {
+            const list = await dbGetAll('downloads');
+            document.getElementById('admin-files-tbody').innerHTML = list.map(f => `
+                <tr class="border-b border-[#313d35]">
+                    <td class="p-2 font-medium text-[#e6ede7]">${f.title}</td>
+                    <td class="p-2 text-sm whitespace-pre-line">${formatRichText(f.desc)}</td>
+                    <td class="p-2">${f.fileName}</td>
+                    <td class="p-2 whitespace-nowrap space-x-1">
+                        <button onclick="openEditDownload('${f.id}')" class="px-2 py-1 rounded bg-[#2d3831] text-[#9ab39d] text-xs">編輯</button>
+                        <button onclick="deleteDownload('${f.id}')" class="px-2 py-1 rounded bg-[#3b2828] text-[#e09d9d] text-xs">刪除</button>
+                    </td>
+                </tr>`).join('');
+        }
+        async function openEditDownload(id) {
+            const list = await dbGetAll('downloads');
+            const f = list.find(x => x.id === id);
+            if (!f) return;
+            document.getElementById('edit-dl-id').value = f.id;
+            document.getElementById('edit-dl-title').value = f.title || '';
+            document.getElementById('edit-dl-desc').value = f.desc || '';
+            document.getElementById('edit-dl-file').value = '';
+            document.getElementById('edit-dl-current-file').textContent = '目前檔案：' + (f.fileName || '');
+            document.getElementById('edit-download-modal').classList.remove('hidden');
+        }
+        async function saveEditedDownload() {
+            const id = document.getElementById('edit-dl-id').value;
+            const list = await dbGetAll('downloads');
+            const f = list.find(x => x.id === id);
+            if (!f) return;
+            f.title = document.getElementById('edit-dl-title').value.trim();
+            f.desc = document.getElementById('edit-dl-desc').value.trim();
+            const newFile = document.getElementById('edit-dl-file').files[0];
+            if (newFile) {
+                f.fileName = newFile.name;
+                f.dataUrl = await blobToDataURL(newFile);
+                delete f.fileUrl;
+            }
+            await dbPut('downloads', f);
+            document.getElementById('edit-download-modal').classList.add('hidden');
+            renderAdminFiles(); renderFrontendDownloads(); showToast('檔案資訊已更新');
+        }
+        async function deleteDownload(id) { await dbDelete('downloads', id); renderAdminFiles(); renderFrontendDownloads(); }
+
+        // 後台 4 & 5: 投稿回報與研究計畫
+        function saveReportNotice() {
+            const val = document.getElementById('report-notice-input').value;
+            localStorage.setItem('reportNotice', val);
+            fetch(GAS_API_URL, { method: 'POST', body: JSON.stringify({ action: 'saveSetting', key: 'reportNotice', value: val }) }).catch(() => {});
+            renderTeacherApplyAvailability(); showToast('已儲存上傳說明');
+        }
+        async function renderAdminSubmissions(store) {
+            if (store === 'reports') document.getElementById('report-notice-input').value = localStorage.getItem('reportNotice') || DEFAULT_REPORT_NOTICE;
+            const list = await dbGetAll(store);
+            document.getElementById(store + '-count').textContent = list.length;
+            document.getElementById('admin-' + store + '-tbody').innerHTML = list.map(r => `
+                <tr class="border-b border-[#313d35]">
+                    <td class="p-2">${r.studentId}</td><td class="p-2">${r.name}</td>
+                    <td class="p-2"><a href="${r.fileUrl || r.dataUrl || '#'}" target="_blank" class="underline text-[#9ab39d]">${r.fileName}</a></td>
+                    <td class="p-2">${r.createdAt}</td>
+                    <td class="p-2"><button onclick="dbDelete('${store}','${r.id}').then(()=>renderAdminSubmissions('${store}'))" class="px-2 py-1 rounded bg-[#3b2828] text-[#e09d9d] text-xs">刪除</button></td>
+                </tr>`).join('');
+        }
+
+        // 後台 6: 檢核作業
+        async function renderAdminChecklist() {
+            const [list, reports, proposals] = await Promise.all([dbGetAll('checklist'), dbGetAll('reports'), dbGetAll('proposals')]);
+            const repSet = new Set(reports.map(r => (r.studentId || '').toUpperCase()));
+            const propSet = new Set(proposals.map(p => (p.studentId || '').toUpperCase()));
+            document.getElementById('admin-checklist-tbody').innerHTML = list.map(c => `
+                <tr class="border-b border-[#313d35]">
+                    <td class="p-1"><input value="${c.studentClass||''}" onchange="updateChecklistField('${c.id}','studentClass',this.value)" class="sage-input w-20 px-1 py-0.5 rounded"></td>
+                    <td class="p-1"><input value="${c.studentId||''}" onchange="updateChecklistField('${c.id}','studentId',this.value.toUpperCase())" class="sage-input w-24 px-1 py-0.5 rounded"></td>
+                    <td class="p-1"><input value="${c.name||''}" onchange="updateChecklistField('${c.id}','name',this.value)" class="sage-input w-20 px-1 py-0.5 rounded"></td>
+                    <td class="p-1"><input value="${c.idNumber||''}" onchange="updateChecklistField('${c.id}','idNumber',this.value)" class="sage-input w-24 px-1 py-0.5 rounded"></td>
+                    <td class="p-1"><input value="${c.email||''}" onchange="updateChecklistField('${c.id}','email',this.value)" class="sage-input w-32 px-1 py-0.5 rounded"></td>
+                    <td class="p-1"><input value="${c.advisor||''}" onchange="updateChecklistField('${c.id}','advisor',this.value)" class="sage-input w-20 px-1 py-0.5 rounded"></td>
+                    <td class="p-1 text-center"><input type="checkbox" ${c.hired?'checked':''} onchange="updateChecklistField('${c.id}','hired',this.checked)" class="accent-[#7f9b82]"></td>
+                    <td class="p-1 text-center">${repSet.has((c.studentId||'').toUpperCase())?'<span class="text-[#9ab39d] font-bold">已繳</span>':'<span class="text-[#69786e]">未繳</span>'}</td>
+                    <td class="p-1 text-center">${propSet.has((c.studentId||'').toUpperCase())?'<span class="text-[#9ab39d] font-bold">已繳</span>':'<span class="text-[#69786e]">未繳</span>'}</td>
+                    <td class="p-1 text-center"><input type="checkbox" ${c.evalForm?'checked':''} onchange="updateChecklistField('${c.id}','evalForm',this.checked)" class="accent-[#7f9b82]"></td>
+                    <td class="p-1 text-center"><input type="checkbox" ${c.passedNstc?'checked':''} onchange="updateChecklistField('${c.id}','passedNstc',this.checked)" class="accent-[#7f9b82]"></td>
+                    <td class="p-1"><button onclick="dbDelete('checklist','${c.id}').then(renderAdminChecklist)" class="text-[#d18a8a]"><i class="fa-solid fa-trash"></i></button></td>
+                </tr>`).join('');
+        }
+        async function updateChecklistField(id, field, val) {
+            const list = await dbGetAll('checklist');
+            const c = list.find(x => x.id === id);
+            if (!c) return;
+            c[field] = val;
+            await dbPut('checklist', c);
+        }
+        async function addManualStudent() {
+            await dbPut('checklist', { id: 'chk-' + Date.now(), studentClass: '', studentId: '', name: '', idNumber: '', email: '', advisor: '', hired: false, evalForm: false, passedNstc: false });
+            renderAdminChecklist();
+        }
+        async function saveAllChecklist() {
+            const rows = document.querySelectorAll('#admin-checklist-tbody tr');
+            const list = await dbGetAll('checklist');
+            const byId = new Map(list.map(c => [c.id, c]));
+            let saved = 0;
+            for (const tr of rows) {
+                const delBtn = tr.querySelector('button[onclick*="dbDelete"]');
+                if (!delBtn) continue;
+                const match = delBtn.getAttribute('onclick').match(/'checklist','([^']+)'/);
+                if (!match) continue;
+                const item = byId.get(match[1]);
+                if (!item) continue;
+                const inputs = tr.querySelectorAll('input');
+                if (inputs.length >= 8) {
+                    item.studentClass = inputs[0].value.trim();
+                    item.studentId = inputs[1].value.trim().toUpperCase();
+                    item.name = inputs[2].value.trim();
+                    item.idNumber = inputs[3].value.trim();
+                    item.email = inputs[4].value.trim();
+                    item.advisor = inputs[5].value.trim();
+                    item.hired = inputs[6].checked;
+                    item.evalForm = inputs[7].checked;
+                    item.passedNstc = inputs[8].checked;
+                    await dbPut('checklist', item);
+                    saved++;
+                }
+            }
+            showToast(`已成功儲存 ${saved} 筆檢核資料`);
+        }
+        function importChecklistFile(e) {
+            const f = e.target.files[0];
+            if (!f) return;
+            const reader = new FileReader();
+            reader.onload = async ev => {
+                try {
+                    const data = new Uint8Array(ev.target.result);
+                    const wb = XLSX.read(data, { type: 'array' });
+                    const sheet = wb.Sheets[wb.SheetNames[0]];
+                    const rows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
+                    let count = 0;
+                    for (const r of rows) {
+                        const sid = String(r['學號'] || r['studentId'] || r['學號 '] || '').trim().toUpperCase();
+                        if (!sid) continue;
+                        await dbPut('checklist', {
+                            id: 'chk-' + sid,
+                            studentClass: String(r['系級'] || r.studentClass || '').trim(),
+                            studentId: sid,
+                            name: String(r['姓名'] || r.name || '').trim(),
+                            idNumber: String(r['身分證字號'] || r.idNumber || '').trim(),
+                            email: String(r['E-mail'] || r['Email'] || r.email || '').trim(),
+                            advisor: String(r['指導老師'] || r.advisor || '').trim(),
+                            hired: r['雇用表'] === true || r['雇用表'] === '是' || r['雇用表'] === 'V' || r.hired === true,
+                            evalForm: r['指導評量表'] === true || r['指導評量表'] === '是' || r['指導評量表'] === 'V' || r.evalForm === true,
+                            passedNstc: r['通過國科會'] === true || r['通過國科會'] === '是' || r['通過國科會'] === 'V' || r.passedNstc === true
+                        });
+                        count++;
+                    }
+                    renderAdminChecklist();
+                    showToast(`成功匯入 ${count} 筆學生資料`);
+                } catch (err) {
+                    showToast('匯入失敗，請確認 Excel/CSV 格式是否正確');
+                }
+                e.target.value = '';
+            };
+            reader.readAsArrayBuffer(f);
+        }
+        async function exportChecklistExcel() {
+            const [list, reports, proposals] = await Promise.all([dbGetAll('checklist'), dbGetAll('reports'), dbGetAll('proposals')]);
+            const repSet = new Set(reports.map(r => (r.studentId || '').toUpperCase()));
+            const propSet = new Set(proposals.map(p => (p.studentId || '').toUpperCase()));
+            const rows = list.map(c => ({
+                '系級': c.studentClass || '',
+                '學號': c.studentId || '',
+                '姓名': c.name || '',
+                '身分證字號': c.idNumber || '',
+                'E-mail': c.email || '',
+                '指導老師': c.advisor || '',
+                '雇用表': c.hired ? 'V' : '',
+                '投稿資料': repSet.has((c.studentId || '').toUpperCase()) ? '已繳' : '未繳',
+                '研究報告': propSet.has((c.studentId || '').toUpperCase()) ? '已繳' : '未繳',
+                '指導評量表': c.evalForm ? 'V' : '',
+                '通過國科會': c.passedNstc ? 'V' : ''
+            }));
+            const ws = XLSX.utils.json_to_sheet(rows);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, '檢核清單');
+            XLSX.writeFile(wb, '專題研究檢核清單.xlsx');
+        }
+
+        // 置中寬廣生命之樹 Canvas（插畫風捲鬚與成對葉片）
+        function initTechTreeCanvas() {
+            const canvas = document.getElementById('techTreeCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let w, h, roots = [], floatDots = [];
+
+            function buildTree() {
+                const dpr = window.devicePixelRatio || 1;
+                w = canvas.width = canvas.offsetWidth * dpr;
+                h = canvas.height = canvas.offsetHeight * dpr;
+                ctx.setTransform(1, 0, 0, 1, 0, 0);
+                const cx = w * 0.5, cy = h * 0.80;
+                roots = [];
+                floatDots = [];
+                // 樹根下常駐斜線（稍微密集、縮減擴散範圍 + 光澤流動差異更顯著）
+                for (let i = -26; i <= 26; i++) {
+                    if (i === 0) continue;
+                    const baseRatio = i / 26;
+                    const jitter = (Math.random() - 0.5) * 0.055;
+                    const spread = (baseRatio + jitter) * w * 0.48;
+                    roots.push({
+                        x1: cx + i * 1.1 + (Math.random() - 0.5) * 3.0,
+                        y1: cy - 6,
+                        x2: cx + spread,
+                        y2: h + 6,
+                        phase: Math.random(),
+                        speed: 0.15 + Math.random() * 0.95
+                    });
+                }
+
+                // 柔和圓點漂浮粒子
+                for (let i = 0; i < 32; i++) {
+                    floatDots.push({
+                        x: cx + (Math.random() - 0.5) * w * 0.72,
+                        y: Math.random() * h * 0.85,
+                        r: 1.4 + Math.random() * 2.2,
+                        vy: 0.16 + Math.random() * 0.30,
+                        phase: Math.random() * Math.PI * 2,
+                        alpha: 0.22 + Math.random() * 0.42
+                    });
+                }
+            }
+
+            // 繪製插畫風單片尖尾葉子（靜態、低飽和鼠尾草綠灰）
+            function drawLeaf(x, y, size, angle, color, veinColor) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(angle);
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.bezierCurveTo(size * 0.32, -size * 0.48, size * 0.78, -size * 0.28, size, 0);
+                ctx.bezierCurveTo(size * 0.72, size * 0.30, size * 0.28, size * 0.46, 0, 0);
+                ctx.closePath();
+                ctx.fill();
+                // 細緻葉脈
+                ctx.strokeStyle = veinColor;
+                ctx.lineWidth = Math.max(0.8, size * 0.045);
+                ctx.beginPath();
+                ctx.moveTo(size * 0.08, 0);
+                ctx.quadraticCurveTo(size * 0.5, -size * 0.06, size * 0.88, 0);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // 繪製插畫風螺旋捲鬚
+            function drawSpiral(x, y, startAngle, maxR, dir, lineWidth, color) {
+                ctx.save();
+                ctx.strokeStyle = color;
+                ctx.lineWidth = lineWidth;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                const steps = 42;
+                const totalAngle = Math.PI * 2.55;
+                for (let i = 0; i <= steps; i++) {
+                    const f = i / steps;
+                    const a = startAngle + dir * f * totalAngle;
+                    const r = maxR * (1 - f * 0.90);
+                    const px = x + Math.cos(a) * r;
+                    const py = y + Math.sin(a) * r;
+                    if (i === 0) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                }
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // 繪製漸細曲線枝條
+            function drawTaperedBranch(x1, y1, cx1, cy1, x2, y2, wStart, wEnd, color) {
+                const segs = 20;
+                ctx.strokeStyle = color;
+                ctx.lineCap = 'round';
+                for (let i = 0; i < segs; i++) {
+                    const t0 = i / segs;
+                    const t1 = (i + 1) / segs;
+                    const p0x = (1 - t0) * (1 - t0) * x1 + 2 * (1 - t0) * t0 * cx1 + t0 * t0 * x2;
+                    const p0y = (1 - t0) * (1 - t0) * y1 + 2 * (1 - t0) * t0 * cy1 + t0 * t0 * y2;
+                    const p1x = (1 - t1) * (1 - t1) * x1 + 2 * (1 - t1) * t1 * cx1 + t1 * t1 * x2;
+                    const p1y = (1 - t1) * (1 - t1) * y1 + 2 * (1 - t1) * t1 * cy1 + t1 * t1 * y2;
+                    ctx.lineWidth = wStart + (wEnd - wStart) * t0;
+                    ctx.beginPath();
+                    ctx.moveTo(p0x, p0y);
+                    ctx.lineTo(p1x, p1y);
+                    ctx.stroke();
+                }
+            }
+
+            let t = 0;
+            function draw() {
+                t += 0.0022;
+                ctx.clearRect(0, 0, w, h);
+                const cx = w * 0.5, cy = h * 0.80;
+                const s = Math.min(h * 0.82, w * 0.31); // 整體微縮，避免上方樹葉頂到頁框
+                const trunkColor = '#3a4a3f';
+                const branchColor = '#46594c';
+                const leafDark = '#6b876f';
+                const leafMid = '#8aa88e';
+                const leafLight = '#a8c2ab';
+                const vein = 'rgba(24, 31, 27, 0.35)';
+
+                // 1. 樹根斜線本體光澤流動（起點淡出透明以與樹根融合，無圓點，亂數流動差異更顯著）
+                roots.forEach(r => {
+                    const p = (t * r.speed + r.phase) % 1;
+                    const s1 = Math.max(0.08, p - 0.22);
+                    const s2 = Math.min(0.96, Math.max(0.09, p));
+                    const s3 = Math.min(0.99, p + 0.22);
+                    const grad = ctx.createLinearGradient(r.x1, r.y1, r.x2, r.y2);
+                    grad.addColorStop(0, 'rgba(127, 155, 130, 0)');
+                    grad.addColorStop(0.10, 'rgba(127, 155, 130, 0.12)');
+                    grad.addColorStop(s1, 'rgba(127, 155, 130, 0.12)');
+                    grad.addColorStop(s2, 'rgba(210, 232, 212, 0.85)');
+                    grad.addColorStop(s3, 'rgba(127, 155, 130, 0.12)');
+                    grad.addColorStop(1, 'rgba(127, 155, 130, 0.10)');
+                    ctx.beginPath();
+                    ctx.moveTo(r.x1, r.y1);
+                    ctx.lineTo(r.x2, r.y2);
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = Math.max(1.4, w * 0.0014);
+                    ctx.stroke();
+                });
+
+                // 2. 插畫風優雅微彎曲主幹（底部自然展開與斜線融合）
+                ctx.fillStyle = trunkColor;
+                ctx.beginPath();
+                ctx.moveTo(cx - s * 0.13, cy + 5);
+                ctx.quadraticCurveTo(cx - s * 0.035, cy - s * 0.16, cx - s * 0.038, cy - s * 0.35);
+                ctx.lineTo(cx + s * 0.036, cy - s * 0.35);
+                ctx.quadraticCurveTo(cx + s * 0.035, cy - s * 0.16, cx + s * 0.13, cy + 5);
+                ctx.closePath();
+                ctx.fill();
+
+                // 樹根交界處柔和羽化陰影，讓樹幹與斜線過渡自然
+                const rootBlend = ctx.createRadialGradient(cx, cy + 2, s * 0.02, cx, cy + 2, s * 0.22);
+                rootBlend.addColorStop(0, 'rgba(24, 31, 27, 0.45)');
+                rootBlend.addColorStop(0.55, 'rgba(58, 74, 63, 0.28)');
+                rootBlend.addColorStop(1, 'rgba(24, 31, 27, 0)');
+                ctx.fillStyle = rootBlend;
+                ctx.beginPath();
+                ctx.ellipse(cx, cy + 3, s * 0.22, s * 0.06, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // 3. 主分枝與次分枝（只修改彎曲方向，樹葉完全不動）
+                const branches = [
+                    { x1: cx - s * 0.02, y1: cy - s * 0.30, cx1: cx - s * 0.28, cy1: cy - s * 0.46, x2: cx - s * 0.56, y2: cy - s * 0.42, w1: s * 0.044, w2: s * 0.008 }, // 0: 左下
+                    { x1: cx - s * 0.015, y1: cy - s * 0.34, cx1: cx - s * 0.16, cy1: cy - s * 0.58, x2: cx - s * 0.41, y2: cy - s * 0.72, w1: s * 0.041, w2: s * 0.008 }, // 1: 左上
+                    { x1: cx, y1: cy - s * 0.35, cx1: cx - s * 0.02, cy1: cy - s * 0.58, x2: cx - s * 0.06, y2: cy - s * 0.78, w1: s * 0.037, w2: s * 0.007 }, // 2: 中央
+                    { x1: cx + s * 0.015, y1: cy - s * 0.34, cx1: cx + s * 0.16, cy1: cy - s * 0.58, x2: cx + s * 0.38, y2: cy - s * 0.73, w1: s * 0.041, w2: s * 0.008 }, // 3: 右上
+                    { x1: cx + s * 0.02, y1: cy - s * 0.30, cx1: cx + s * 0.28, cy1: cy - s * 0.46, x2: cx + s * 0.58, y2: cy - s * 0.43, w1: s * 0.044, w2: s * 0.008 }  // 4: 右下
+                ];
+                branches.forEach(b => drawTaperedBranch(b.x1, b.y1, b.cx1, b.cy1, b.x2, b.y2, b.w1, b.w2, branchColor));
+
+                // 4. 插畫風螺旋捲鬚（起點精準連接於對應樹枝上）
+                function branchPoint(x1, y1, cx1, cy1, x2, y2, u) {
+                    const m = 1 - u;
+                    return {
+                        x: m * m * x1 + 2 * m * u * cx1 + u * u * x2,
+                        y: m * m * y1 + 2 * m * u * cy1 + u * u * y2
+                    };
+                }
+                const spConfigs = [
+                    { b: 0, u: 0.72, a: -Math.PI * 0.45, r: s * 0.046, dir: -1, w: s * 0.010 },
+                    { b: 1, u: 0.52, a: Math.PI * 0.85, r: s * 0.042, dir: 1, w: s * 0.009 },
+                    { b: 2, u: 0.64, a: Math.PI * 0.15, r: s * 0.038, dir: -1, w: s * 0.008 },
+                    { b: 3, u: 0.58, a: Math.PI * 0.25, r: s * 0.040, dir: 1, w: s * 0.008 },
+                    { b: 4, u: 0.46, a: -Math.PI * 0.55, r: s * 0.044, dir: -1, w: s * 0.009 },
+                    { b: 4, u: 0.76, a: -Math.PI * 0.55, r: s * 0.044, dir: 1, w: s * 0.009 }
+                ];
+                spConfigs.forEach(sp => {
+                    const br = branches[sp.b];
+                    const pt = branchPoint(br.x1, br.y1, br.cx1, br.cy1, br.x2, br.y2, sp.u);
+                    const ox = pt.x - Math.cos(sp.a) * sp.r;
+                    const oy = pt.y - Math.sin(sp.a) * sp.r;
+                    drawSpiral(ox, oy, sp.a, sp.r, sp.dir, sp.w, branchColor);
+                });
+
+                // 5. 成組插畫風葉片（主枝沿線生長 + 錯落散落小葉片，增添生動活潑感）
+                const leafDefs = [
+                    // 0: 左下枝
+                    { b: 0, u: 0.24, ox: 0.00, oy: 0.02, a: 2.3, sz: 0.084, c: leafLight },
+                    { b: 0, u: 0.38, ox: -0.04, oy: -0.05, a: -2.2, sz: 0.082, c: leafDark },
+                    { b: 0, u: 0.52, ox: 0.02, oy: 0.05, a: 2.6, sz: 0.078, c: leafMid },
+                    { b: 0, u: 0.64, ox: -0.05, oy: -0.06, a: -2.5, sz: 0.086, c: leafLight },
+                    { b: 0, u: 0.78, ox: 0.00, oy: 0.02, a: 2.4, sz: 0.082, c: leafLight },
+                    { b: 0, u: 0.88, ox: -0.02, oy: -0.04, a: -1.9, sz: 0.080, c: leafMid },
+                    { b: 0, u: 0.96, ox: 0.00, oy: -0.01, a: -2.5, sz: 0.094, c: leafLight },
+                    { b: 0, u: 1.00, ox: 0.01, oy: 0.02, a: 2.9, sz: 0.088, c: leafDark },
+
+                    // 1: 左上枝
+                    { b: 1, u: 0.20, ox: -0.03, oy: 0.04, a: -2.6, sz: 0.078, c: leafLight },
+                    { b: 1, u: 0.34, ox: -0.04, oy: -0.03, a: -2.0, sz: 0.086, c: leafDark },
+                    { b: 1, u: 0.48, ox: 0.04, oy: -0.02, a: -1.3, sz: 0.080, c: leafMid },
+                    { b: 1, u: 0.62, ox: -0.05, oy: -0.04, a: -2.5, sz: 0.086, c: leafLight },
+                    { b: 1, u: 0.76, ox: 0.04, oy: 0.03, a: -1.2, sz: 0.084, c: leafMid },
+                    { b: 1, u: 0.88, ox: -0.03, oy: -0.03, a: -2.8, sz: 0.082, c: leafLight },
+                    { b: 1, u: 0.96, ox: 0.00, oy: -0.01, a: -2.1, sz: 0.094, c: leafLight },
+                    { b: 1, u: 1.00, ox: -0.02, oy: 0.02, a: -2.7, sz: 0.088, c: leafDark },
+
+                    // 2: 中央枝
+                    { b: 2, u: 0.18, ox: -0.03, oy: 0.01, a: -2.1, sz: 0.080, c: leafDark },
+                    { b: 2, u: 0.32, ox: 0.05, oy: -0.02, a: -0.9, sz: 0.082, c: leafMid },
+                    { b: 2, u: 0.48, ox: -0.05, oy: 0.00, a: -2.3, sz: 0.084, c: leafLight },
+                    { b: 2, u: 0.62, ox: 0.04, oy: 0.01, a: -0.7, sz: 0.082, c: leafDark },
+                    { b: 2, u: 0.76, ox: -0.04, oy: -0.01, a: -2.1, sz: 0.086, c: leafMid },
+                    { b: 2, u: 0.88, ox: 0.03, oy: -0.02, a: -1.2, sz: 0.084, c: leafLight },
+                    { b: 2, u: 0.98, ox: -0.01, oy: -0.01, a: -1.8, sz: 0.092, c: leafLight },
+
+                    // 3: 右上枝
+                    { b: 3, u: 0.20, ox: 0.03, oy: 0.04, a: -0.5, sz: 0.078, c: leafLight },
+                    { b: 3, u: 0.34, ox: 0.04, oy: -0.03, a: -1.1, sz: 0.086, c: leafDark },
+                    { b: 3, u: 0.48, ox: -0.04, oy: -0.02, a: -1.4, sz: 0.080, c: leafMid },
+                    { b: 3, u: 0.62, ox: 0.05, oy: -0.04, a: -0.6, sz: 0.086, c: leafLight },
+                    { b: 3, u: 0.76, ox: -0.04, oy: 0.03, a: -1.4, sz: 0.084, c: leafMid },
+                    { b: 3, u: 0.88, ox: 0.03, oy: -0.03, a: -0.2, sz: 0.082, c: leafLight },
+                    { b: 3, u: 0.96, ox: 0.00, oy: -0.01, a: -0.9, sz: 0.094, c: leafLight },
+                    { b: 3, u: 1.00, ox: 0.02, oy: 0.02, a: -0.5, sz: 0.088, c: leafDark },
+
+                    // 4: 右下枝
+                    { b: 4, u: 0.24, ox: 0.00, oy: 0.02, a: 0.7, sz: 0.084, c: leafDark },
+                    { b: 4, u: 0.38, ox: 0.04, oy: -0.05, a: -0.4, sz: 0.082, c: leafLight },
+                    { b: 4, u: 0.52, ox: -0.02, oy: 0.05, a: 0.9, sz: 0.078, c: leafMid },
+                    { b: 4, u: 0.64, ox: 0.05, oy: -0.06, a: -0.5, sz: 0.086, c: leafDark },
+                    { b: 4, u: 0.78, ox: 0.00, oy: 0.02, a: 0.4, sz: 0.082, c: leafLight },
+                    { b: 4, u: 0.88, ox: 0.02, oy: -0.04, a: -1.1, sz: 0.080, c: leafMid },
+                    { b: 4, u: 0.96, ox: 0.00, oy: -0.01, a: -0.5, sz: 0.094, c: leafLight },
+                    { b: 4, u: 1.00, ox: -0.01, oy: 0.02, a: 0.2, sz: 0.088, c: leafDark },
+
+                    // 錯落點綴葉（在枝椏間輕盈散開）
+                    { b: 0, u: 0.55, ox: -0.08, oy: -0.10, a: -1.7, sz: 0.068, c: leafLight },
+                    { b: 1, u: 0.56, ox: -0.10, oy: 0.02, a: 2.8, sz: 0.066, c: leafMid },
+                    { b: 1, u: 0.72, ox: 0.08, oy: -0.05, a: -0.8, sz: 0.070, c: leafLight },
+                    { b: 3, u: 0.72, ox: -0.08, oy: -0.05, a: -2.2, sz: 0.070, c: leafMid },
+                    { b: 3, u: 0.56, ox: 0.10, oy: 0.02, a: 0.4, sz: 0.066, c: leafLight },
+                    { b: 4, u: 0.55, ox: 0.08, oy: -0.10, a: -1.2, sz: 0.068, c: leafDark }
+                ];
+                leafDefs.forEach(lf => {
+                    const br = branches[lf.b];
+                    const pt = branchPoint(br.x1, br.y1, br.cx1, br.cy1, br.x2, br.y2, lf.u);
+                    drawLeaf(pt.x + lf.ox * s, pt.y + lf.oy * s, lf.sz * s, lf.a, lf.c, vein);
+                });
+
+                // 6. 柔和的圓點漂浮動畫
+                floatDots.forEach(d => {
+                    d.y -= d.vy;
+                    if (d.y < -6) {
+                        d.y = h * 0.85;
+                        d.x = cx + (Math.random() - 0.5) * w * 0.72;
+                    }
+                    const dx = Math.sin(t * 2.5 + d.phase) * 0.4;
+                    ctx.beginPath();
+                    ctx.arc(d.x + dx, d.y, d.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(186, 210, 189, ${d.alpha * (0.65 + 0.35 * Math.sin(t * 4 + d.phase))})`;
+                    ctx.fill();
+                });
+
+                requestAnimationFrame(draw);
+            }
+
+            window.addEventListener('resize', buildTree);
+            buildTree();
+            draw();
+        }
+
+        window.onload = async () => {
+            await initDB();
+            initTechTreeCanvas();
+            renderTimeline();
+            renderTeacherApplyAvailability();
+            renderFrontendDownloads();
+            syncFromGAS();
+        };
+    </script>
+</body>
+</html>
