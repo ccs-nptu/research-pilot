@@ -585,7 +585,7 @@
                     </div>
                 </div>
 
-                <!-- 後台 6: 檢核作業（完整還原含序號） -->
+                <!-- 後台 6: 檢核作業（完整還原含序號與指導老師E-mail） -->
                 <div id="admin-sub-checklist" class="admin-sub-panel hidden space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <div class="flex flex-wrap gap-2">
@@ -615,6 +615,7 @@
                                     <th class="p-2">身分證字號</th>
                                     <th class="p-2">E-mail</th>
                                     <th class="p-2">指導老師</th>
+                                    <th class="p-2">指導老師 E-mail</th>
                                     <th class="p-2 text-center">僱用表</th>
                                     <th class="p-2 text-center">投稿資料</th>
                                     <th class="p-2 text-center">研究報告</th>
@@ -942,11 +943,12 @@
             proposals: 'proposal'
         };
 
-        function showToast(msg) {
+        function showToast(msg, duration = 2600) {
             const el = document.getElementById('toast');
             el.textContent = msg;
             el.classList.remove('hidden');
-            setTimeout(() => el.classList.add('hidden'), 2600);
+            if (window._toastTimer) clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => el.classList.add('hidden'), duration);
         }
         function switchTab(id) {
             id = PAGE_KEY_MAP[id] || id;
@@ -1050,6 +1052,21 @@
                 tx.oncomplete = () => {
                     if (sync && GAS_API_URL) {
                         fetch(GAS_API_URL, { method: 'POST', body: JSON.stringify({ action: 'put', store, item }) }).catch(() => {});
+                    }
+                    res();
+                };
+            });
+        }
+        // 可等待 GAS 完成寫入的版本（避免大量匯入 Excel 時搶鎖漏筆）
+        function dbPutWait(store, item) {
+            return new Promise(res => {
+                const tx = db.transaction(store, 'readwrite');
+                tx.objectStore(store).put(item);
+                tx.oncomplete = async () => {
+                    if (GAS_API_URL) {
+                        try {
+                            await fetch(GAS_API_URL, { method: 'POST', body: JSON.stringify({ action: 'put', store, item }) });
+                        } catch (err) {}
                     }
                     res();
                 };
@@ -1470,19 +1487,35 @@
             fetch(GAS_API_URL, { method: 'POST', body: JSON.stringify({ action: 'saveSetting', key: 'teacherEmailTemplate', value: val }) }).catch(() => {});
             showToast('已儲存自動通知信件範本');
         }
-        async function convertToChecklist(id) {
-            const apps = await dbGetAll('teacherApps');
+        async function convertToChecklist(id, silent = false) {
+            const [apps, checklist] = await Promise.all([dbGetAll('teacherApps'), dbGetAll('checklist')]);
             const a = apps.find(x => x.id === id);
             if (!a) return;
+            const chkId = 'chk-' + a.studentId;
+            const existing = checklist.find(c => c.id === chkId || (c.studentId || '').toUpperCase() === (a.studentId || '').toUpperCase());
             await dbPut('checklist', {
-                id: 'chk-' + a.studentId, studentClass: a.studentClass, studentId: a.studentId, name: a.studentName,
-                idNumber: '', email: a.studentEmail, advisor: a.teacherName, hired: false, evalForm: false, passedNstc: false
+                id: chkId,
+                studentClass: a.studentClass,
+                studentId: a.studentId,
+                name: a.studentName,
+                idNumber: existing ? (existing.idNumber || '') : '',
+                email: a.studentEmail,
+                advisor: a.teacherName,
+                advisorEmail: a.teacherEmail || (existing ? existing.advisorEmail || '' : ''),
+                hired: existing ? !!existing.hired : false,
+                evalForm: existing ? !!existing.evalForm : false,
+                passedNstc: existing ? !!existing.passedNstc : false
             });
-            showToast(`已將 ${a.studentName} 轉入檢核清單`);
+            if (!silent) showToast(existing ? `已更新 ${a.studentName}（保留原身分證字號與勾選狀態）` : `已將 ${a.studentName} 轉入檢核清單`);
         }
         async function convertAllTeacherAppsToChecklist() {
             const apps = await dbGetAll('teacherApps');
-            for (const a of apps) await convertToChecklist(a.id);
+            if (!apps.length) {
+                showToast('目前沒有可轉入的申請資料');
+                return;
+            }
+            for (const a of apps) await convertToChecklist(a.id, true);
+            showToast(`已成功將全部 ${apps.length} 筆資料轉入檢核清單（已有學生保留原勾選與身分證字號）`);
         }
         async function deleteTeacherApp(id) { await dbDelete('teacherApps', id); renderAdminTeacher(); }
 
@@ -1563,7 +1596,7 @@
                 </tr>`).join('');
         }
 
-        // 後台 6: 檢核作業（含序號）
+        // 後台 6: 檢核作業（含序號與指導老師E-mail欄位）
         async function renderAdminChecklist() {
             const [list, reports, proposals] = await Promise.all([dbGetAll('checklist'), dbGetAll('reports'), dbGetAll('proposals')]);
             const repSet = new Set(reports.map(r => (r.studentId || '').toUpperCase()));
@@ -1577,6 +1610,7 @@
                     <td class="p-1"><input value="${c.idNumber||''}" onchange="updateChecklistField('${c.id}','idNumber',this.value)" class="sage-input w-24 px-1 py-0.5 rounded"></td>
                     <td class="p-1"><input value="${c.email||''}" onchange="updateChecklistField('${c.id}','email',this.value)" class="sage-input w-32 px-1 py-0.5 rounded"></td>
                     <td class="p-1"><input value="${c.advisor||''}" onchange="updateChecklistField('${c.id}','advisor',this.value)" class="sage-input w-20 px-1 py-0.5 rounded"></td>
+                    <td class="p-1"><input value="${c.advisorEmail||''}" onchange="updateChecklistField('${c.id}','advisorEmail',this.value)" class="sage-input w-36 px-1 py-0.5 rounded" placeholder="老師信箱"></td>
                     <td class="p-1 text-center"><input type="checkbox" ${c.hired?'checked':''} onchange="updateChecklistField('${c.id}','hired',this.checked)" class="accent-[#7f9b82]"></td>
                     <td class="p-1 text-center">${repSet.has((c.studentId||'').toUpperCase())?'<span class="text-[#9ab39d] font-bold">已繳</span>':'<span class="text-[#69786e]">未繳</span>'}</td>
                     <td class="p-1 text-center">${propSet.has((c.studentId||'').toUpperCase())?'<span class="text-[#9ab39d] font-bold">已繳</span>':'<span class="text-[#69786e]">未繳</span>'}</td>
@@ -1593,7 +1627,7 @@
             await dbPut('checklist', c);
         }
         async function addManualStudent() {
-            await dbPut('checklist', { id: 'chk-' + Date.now(), studentClass: '', studentId: '', name: '', idNumber: '', email: '', advisor: '', hired: false, evalForm: false, passedNstc: false });
+            await dbPut('checklist', { id: 'chk-' + Date.now(), studentClass: '', studentId: '', name: '', idNumber: '', email: '', advisor: '', advisorEmail: '', hired: false, evalForm: false, passedNstc: false });
             renderAdminChecklist();
         }
         async function saveAllChecklist() {
@@ -1601,6 +1635,7 @@
             const list = await dbGetAll('checklist');
             const byId = new Map(list.map(c => [c.id, c]));
             let saved = 0;
+            showToast('正在逐筆同步儲存至雲端...', 10000);
             for (const tr of rows) {
                 const delBtn = tr.querySelector('button[onclick*="dbDelete"]');
                 if (!delBtn) continue;
@@ -1609,22 +1644,37 @@
                 const item = byId.get(match[1]);
                 if (!item) continue;
                 const inputs = tr.querySelectorAll('input');
-                if (inputs.length >= 9) {
+                if (inputs.length >= 10) {
                     item.studentClass = inputs[0].value.trim();
                     item.studentId = inputs[1].value.trim().toUpperCase();
                     item.name = inputs[2].value.trim();
                     item.idNumber = inputs[3].value.trim();
                     item.email = inputs[4].value.trim();
                     item.advisor = inputs[5].value.trim();
-                    item.hired = inputs[6].checked;
-                    item.evalForm = inputs[7].checked;
-                    item.passedNstc = inputs[8].checked;
-                    await dbPut('checklist', item);
+                    item.advisorEmail = inputs[6].value.trim();
+                    item.hired = inputs[7].checked;
+                    item.evalForm = inputs[8].checked;
+                    item.passedNstc = inputs[9].checked;
+                    await dbPutWait('checklist', item);
+                    await new Promise(r => setTimeout(r, 80));
                     saved++;
                 }
             }
-            showToast(`已成功儲存 ${saved} 筆檢核資料`);
+            showToast(`已成功同步儲存 ${saved} 筆檢核資料至雲端！`);
         }
+
+        // 智慧尋找 Excel 欄位（忽略空白、換行、大小寫、連字號）
+        function findExcelVal(row, matchFn) {
+            for (const k of Object.keys(row)) {
+                const norm = String(k).replace(/[\s\-_\r\n]/g, '').toLowerCase();
+                if (matchFn(norm)) {
+                    const v = String(row[k] ?? '').trim();
+                    if (v) return v;
+                }
+            }
+            return '';
+        }
+
         function importChecklistFile(e) {
             const f = e.target.files[0];
             if (!f) return;
@@ -1635,27 +1685,61 @@
                     const wb = XLSX.read(data, { type: 'array' });
                     const sheet = wb.Sheets[wb.SheetNames[0]];
                     const rows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
-                    let count = 0;
+
+                    // 先整理所有有效的學生列，避免邊讀邊寫掉單
+                    const itemsToSave = [];
                     for (const r of rows) {
-                        const sid = String(r['學號'] || r['studentId'] || r['學號 '] || '').trim().toUpperCase();
+                        const sid = findExcelVal(r, k => k === '學號' || k === 'studentid').toUpperCase();
                         if (!sid) continue;
-                        await dbPut('checklist', {
+
+                        const advisorEmail = findExcelVal(r, k =>
+                            k === 'advisoremail' || k === 'teacheremail' ||
+                            ((k.includes('老師') || k.includes('教授') || k.includes('指導') || k.includes('teacher') || k.includes('advisor')) &&
+                             (k.includes('mail') || k.includes('信箱') || k.includes('電郵') || k.includes('電子')))
+                        );
+
+                        const studentEmail = findExcelVal(r, k =>
+                            (k === 'email' || k === 'mail' || k === '信箱' || k === '電子信箱' || k === '學生email' || k === '學生mail' || k === '學生信箱') &&
+                            !k.includes('老師') && !k.includes('教授') && !k.includes('指導')
+                        );
+
+                        const hiredVal = findExcelVal(r, k => k.includes('雇用') || k.includes('僱用') || k === 'hired');
+                        const evalVal = findExcelVal(r, k => k.includes('指導評量') || k.includes('評量表') || k === 'evalform');
+                        const passedVal = findExcelVal(r, k => k.includes('通過國科會') || k === 'passednstc');
+
+                        const isYes = v => ['true', '是', 'v', 'y', 'yes', '1', '已繳', '勾選'].includes(String(v).trim().toLowerCase());
+
+                        itemsToSave.push({
                             id: 'chk-' + sid,
-                            studentClass: String(r['系級'] || r.studentClass || '').trim(),
+                            studentClass: findExcelVal(r, k => k === '系級' || k === 'studentclass'),
                             studentId: sid,
-                            name: String(r['姓名'] || r.name || '').trim(),
-                            idNumber: String(r['身分證字號'] || r.idNumber || '').trim(),
-                            email: String(r['E-mail'] || r['Email'] || r.email || '').trim(),
-                            advisor: String(r['指導老師'] || r.advisor || '').trim(),
-                            advisorEmail: String(r['指導老師E-mail'] || r['指導老師 E-mail'] || r['老師E-mail'] || r['老師 E-mail'] || r['指導老師Email'] || r['指導老師信箱'] || r['老師信箱'] || r.advisorEmail || '').trim(),
-                            hired: r['僱用表'] === true || r['僱用表'] === '是' || r['僱用表'] === 'V' || r.hired === true,
-                            evalForm: r['指導評量表'] === true || r['指導評量表'] === '是' || r['指導評量表'] === 'V' || r.evalForm === true,
-                            passedNstc: r['通過國科會'] === true || r['通過國科會'] === '是' || r['通過國科會'] === 'V' || r.passedNstc === true
+                            name: findExcelVal(r, k => k === '姓名' || k === '學生姓名' || k === 'name'),
+                            idNumber: findExcelVal(r, k => k.includes('身分證') || k === 'idnumber'),
+                            email: studentEmail,
+                            advisor: findExcelVal(r, k => (k === '指導老師' || k === '指導教授' || k === '老師' || k === 'advisor') && !k.includes('mail') && !k.includes('信箱')),
+                            advisorEmail: advisorEmail,
+                            hired: isYes(hiredVal),
+                            evalForm: isYes(evalVal),
+                            passedNstc: isYes(passedVal)
                         });
-                        count++;
                     }
+
+                    if (!itemsToSave.length) {
+                        showToast('Excel 中找不到有效的「學號」資料，請確認表頭名稱');
+                        e.target.value = '';
+                        return;
+                    }
+
+                    // 逐筆等待寫入雲端試算表，確保 18 筆以上完全不漏單
+                    for (let i = 0; i < itemsToSave.length; i++) {
+                        showToast(`正在匯入並同步雲端：${i + 1} / ${itemsToSave.length} 筆...`, 15000);
+                        await dbPutWait('checklist', itemsToSave[i]);
+                        await new Promise(r => setTimeout(r, 120));
+                    }
+
                     renderAdminChecklist();
-                    showToast(`成功匯入 ${count} 筆學生資料`);
+                    const withTeacherMail = itemsToSave.filter(x => x.advisorEmail).length;
+                    showToast(`匯入完成！共 ${itemsToSave.length} 筆（含老師信箱 ${withTeacherMail} 筆）`, 4500);
                 } catch (err) {
                     showToast('匯入失敗，請確認 Excel/CSV 格式是否正確');
                 }
@@ -1674,6 +1758,7 @@
                 '身分證字號': c.idNumber || '',
                 'E-mail': c.email || '',
                 '指導老師': c.advisor || '',
+                '指導老師 E-mail': c.advisorEmail || '',
                 '僱用表': c.hired ? 'V' : '',
                 '投稿資料': repSet.has((c.studentId || '').toUpperCase()) ? '已繳' : '未繳',
                 '研究報告': propSet.has((c.studentId || '').toUpperCase()) ? '已繳' : '未繳',
