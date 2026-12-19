@@ -195,7 +195,7 @@
                 <!-- 教師申請表單 -->
                 <form id="teacher-apply-form" onsubmit="handleTeacherApply(event)" class="space-y-6">
                     <div class="border border-[#35423a] rounded-xl p-5 bg-[#1b221e]">
-                        <h3 class="text-base font-bold text-[#e6ede7] mb-4 pb-2 border-b border-[#313d35]">一、指導老師資訊</h3>
+                        <h3 class="text-base font-bold text-[#e6ede7] mb-4 pb-2 border-b border-[#313d35] flex items-center gap-2"><i class="fa-solid fa-user-tie text-[#9ab39d]"></i>指導老師資訊</h3>
                         <div class="grid sm:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-sm font-medium text-[#cdd9cf] mb-1">指導老師姓名 <span class="text-[#d18a8a]">*</span></label>
@@ -222,7 +222,7 @@
 
                     <!-- 學生 1 -->
                     <div class="border border-[#35423a] rounded-xl p-5 bg-[#1b221e]">
-                        <h3 class="text-base font-bold text-[#e6ede7] mb-4 pb-2 border-b border-[#313d35]">二、推薦學生基本資料（第一位）</h3>
+                        <h3 class="text-base font-bold text-[#e6ede7] mb-4 pb-2 border-b border-[#313d35] flex items-center gap-2"><i class="fa-solid fa-user-graduate text-[#9ab39d]"></i>推薦學生基本資料（第一位）</h3>
                         <div class="grid sm:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-sm font-medium text-[#cdd9cf] mb-1">系級 <span class="text-[#d18a8a]">*</span></label>
@@ -255,7 +255,7 @@
                     </label>
 
                     <div id="ta-s2-block" class="hidden border border-[#35423a] rounded-xl p-5 bg-[#1b221e]">
-                        <h3 class="text-base font-bold text-[#e6ede7] mb-4 pb-2 border-b border-[#313d35]">三、推薦學生基本資料（第二位）</h3>
+                        <h3 class="text-base font-bold text-[#e6ede7] mb-4 pb-2 border-b border-[#313d35] flex items-center gap-2"><i class="fa-solid fa-user-graduate text-[#9ab39d]"></i>推薦學生基本資料（第二位）</h3>
                         <div class="grid sm:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-sm font-medium text-[#cdd9cf] mb-1">系級 <span class="text-[#d18a8a]">*</span></label>
@@ -428,6 +428,7 @@
                     <button onclick="switchAdminSubTab('reports')" data-sub="reports" class="admin-subtab px-3 py-1.5 rounded-lg border border-[#3d4d43] text-[#cdd9cf] text-xs sm:text-sm font-medium"><i class="fa-solid fa-pen-to-square mr-1"></i>4. 投稿完成回報資料</button>
                     <button onclick="switchAdminSubTab('proposals')" data-sub="proposals" class="admin-subtab px-3 py-1.5 rounded-lg border border-[#3d4d43] text-[#cdd9cf] text-xs sm:text-sm font-medium"><i class="fa-solid fa-file-lines mr-1"></i>5. 研究計畫繳交資料</button>
                     <button onclick="switchAdminSubTab('checklist')" data-sub="checklist" class="admin-subtab px-3 py-1.5 rounded-lg border border-[#3d4d43] text-[#cdd9cf] text-xs sm:text-sm font-medium"><i class="fa-solid fa-list-check mr-1"></i>6. 檢核作業</button>
+                    <button onclick="switchAdminSubTab('notifications')" data-sub="notifications" class="admin-subtab px-3 py-1.5 rounded-lg border border-[#3d4d43] text-[#cdd9cf] text-xs sm:text-sm font-medium"><i class="fa-solid fa-envelope-open-text mr-1"></i>7. 郵件通知</button>
                 </div>
 
                 <!-- 後台 1: 作業時程 -->
@@ -451,7 +452,12 @@
                                 <option value="proposal">研究計畫繳交</option>
                             </select>
                         </div>
-                        <textarea id="sch-content" rows="2" required placeholder="事件或繳交資料內容（支援換行）" class="sage-input w-full px-3 py-2 rounded-lg text-sm"></textarea>
+                        <div class="flex gap-2">
+                            <button type="button" onclick="insertTextFormat('sch-content','bold')" class="px-2.5 py-1 rounded bg-[#212824] border border-[#4a5d51] text-[#9ab39d] text-xs font-bold">B 粗體</button>
+                            <button type="button" onclick="insertTextFormat('sch-content','mark')" class="px-2.5 py-1 rounded bg-[#212824] border border-[#4a5d51] text-[#9ab39d] text-xs">突出</button>
+                            <button type="button" onclick="insertTextFormat('sch-content','num')" class="px-2.5 py-1 rounded bg-[#212824] border border-[#4a5d51] text-[#9ab39d] text-xs">1. 編號</button>
+                        </div>
+                        <textarea id="sch-content" rows="2" required placeholder="事件或繳交資料內容（支援換行與上方格式按鈕）" class="sage-input w-full px-3 py-2 rounded-lg text-sm"></textarea>
                         <button type="submit" class="px-4 py-2 rounded-lg bg-[#7f9b82] text-[#181f1b] text-sm font-bold"><i class="fa-solid fa-plus mr-1"></i>新增時程節點</button>
                     </form>
                     <div class="overflow-x-auto">
@@ -476,7 +482,14 @@
                     </div>
 
                     <div class="bg-[#181f1b] border border-[#35423a] rounded-xl p-4 space-y-2">
-                        <h3 class="font-bold text-sm text-[#9ab39d]">編輯前台「申請說明」</h3>
+                        <div class="flex items-center justify-between flex-wrap gap-2">
+                            <h3 class="font-bold text-sm text-[#9ab39d]">編輯前台「申請說明」</h3>
+                            <div class="flex gap-2">
+                                <button type="button" onclick="insertTextFormat('ta-guidelines-input','bold')" class="px-2.5 py-1 rounded bg-[#212824] border border-[#4a5d51] text-[#9ab39d] text-xs font-bold">B 粗體</button>
+                                <button type="button" onclick="insertTextFormat('ta-guidelines-input','mark')" class="px-2.5 py-1 rounded bg-[#212824] border border-[#4a5d51] text-[#9ab39d] text-xs">突出</button>
+                                <button type="button" onclick="insertTextFormat('ta-guidelines-input','num')" class="px-2.5 py-1 rounded bg-[#212824] border border-[#4a5d51] text-[#9ab39d] text-xs">1. 編號</button>
+                            </div>
+                        </div>
                         <textarea id="ta-guidelines-input" rows="5" class="sage-input w-full px-3 py-2 rounded-lg text-sm"></textarea>
                         <button onclick="saveTeacherGuidelines()" class="px-4 py-1.5 rounded-lg bg-[#7f9b82] text-[#181f1b] font-bold text-sm">儲存申請說明</button>
                     </div>
@@ -503,7 +516,7 @@
                     </div>
                     <div class="overflow-x-auto">
                         <table class="w-full text-xs border-collapse text-[#d6e0d8]">
-                            <thead><tr class="bg-[#181f1b] text-[#9ab39d] text-left"><th class="p-2">系級</th><th class="p-2">學號</th><th class="p-2">姓名</th><th class="p-2">E-mail</th><th class="p-2">指導老師</th><th class="p-2">老師E-mail</th><th class="p-2">系所</th><th class="p-2">研究計畫概述</th><th class="p-2">申請時間</th><th class="p-2">操作</th></tr></thead>
+                            <thead><tr class="bg-[#181f1b] text-[#9ab39d] text-left"><th class="p-2 text-center">序號</th><th class="p-2">系級</th><th class="p-2">學號</th><th class="p-2">姓名</th><th class="p-2">E-mail</th><th class="p-2">指導老師</th><th class="p-2">老師E-mail</th><th class="p-2">系所</th><th class="p-2">研究計畫概述</th><th class="p-2">申請時間</th><th class="p-2">操作</th></tr></thead>
                             <tbody id="admin-ta-tbody"></tbody>
                         </table>
                     </div>
@@ -572,26 +585,103 @@
                     </div>
                 </div>
 
-                <!-- 後台 6: 檢核作業 -->
-                <div id="admin-sub-checklist" class="admin-sub-panel hidden space-y-4">
-                    <div class="flex flex-wrap gap-2 justify-between items-center">
-                        <div class="flex flex-wrap gap-2">
-                            <button onclick="addManualStudent()" class="px-3 py-1.5 rounded-lg bg-[#7f9b82] text-[#181f1b] font-bold text-xs"><i class="fa-solid fa-plus mr-1"></i>新增學生</button>
-                            <button onclick="saveAllChecklist()" class="px-3.5 py-1.5 rounded-lg bg-[#5e7d63] hover:bg-[#7f9b82] text-[#e6ede7] hover:text-[#181f1b] font-bold text-xs transition"><i class="fa-solid fa-floppy-disk mr-1"></i>儲存變更</button>
-                            <label class="px-3 py-1.5 rounded-lg border border-[#7f9b82] text-[#9ab39d] text-xs cursor-pointer"><i class="fa-solid fa-file-import mr-1"></i>上傳 Excel/CSV<input type="file" accept=".xlsx,.xls,.csv" class="hidden" onchange="importChecklistFile(event)"></label>
+                <!-- 後台 7: 郵件通知（主動寄信與被動寄信） -->
+                <div id="admin-sub-notifications" class="admin-sub-panel hidden space-y-6">
+                    <!-- 7-1 主動寄信 -->
+                    <div class="bg-[#181f1b] border border-[#35423a] rounded-xl p-5 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#313d35]">
+                            <div>
+                                <h3 class="text-base font-bold text-[#e6ede7] flex items-center gap-2">
+                                    <i class="fa-solid fa-bell text-[#9ab39d]"></i>1. 主動寄信（節點前一週自動提醒）
+                                </h3>
+                                <p class="text-xs text-[#9ab39d] mt-0.5">可用變數：<code class="text-[#c2dac5]">{studentName}</code> 學生姓名　｜　支援粗體、突出與編號格式</p>
+                            </div>
+                            <button type="button" onclick="openAddAutoMailModal()" class="px-3.5 py-1.5 rounded-lg bg-[#7f9b82] hover:bg-[#9ab39d] text-[#181f1b] text-xs font-bold transition">
+                                <i class="fa-solid fa-plus mr-1"></i>新增主動提醒信
+                            </button>
                         </div>
-                        <button onclick="exportChecklistExcel()" class="px-3.5 py-1.5 rounded-lg bg-[#4d6954] text-[#e6ede7] text-xs font-medium"><i class="fa-solid fa-file-excel mr-1"></i>下載 Excel 檔</button>
+                        <div id="auto-mail-list" class="space-y-4"></div>
                     </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-xs border-collapse text-[#d6e0d8]">
-                            <thead>
-                                <tr class="bg-[#181f1b] text-[#9ab39d] text-left">
-                                    <th class="p-2">系級</th><th class="p-2">學號</th><th class="p-2">姓名</th><th class="p-2">身分證字號</th><th class="p-2">E-mail</th><th class="p-2">指導老師</th>
-                                    <th class="p-2 text-center">雇用表</th><th class="p-2 text-center">投稿資料</th><th class="p-2 text-center">研究報告</th><th class="p-2 text-center">指導評量表</th><th class="p-2 text-center">通過國科會</th><th class="p-2">操作</th>
-                                </tr>
-                            </thead>
-                            <tbody id="admin-checklist-tbody"></tbody>
-                        </table>
+
+                    <!-- 7-2 被動寄信 -->
+                    <div class="bg-[#181f1b] border border-[#35423a] rounded-xl p-5 space-y-4">
+                        <div class="pb-3 border-b border-[#313d35]">
+                            <h3 class="text-base font-bold text-[#e6ede7] flex items-center gap-2">
+                                <i class="fa-solid fa-paper-plane text-[#9ab39d]"></i>2. 被動寄信（未繳交項目通知）
+                            </h3>
+                            <p class="text-xs text-[#9ab39d] mt-0.5">自動從「6. 檢核作業」篩選出所選項目為未繳的學生，寄信給學生（收件者）並副本（CC）給指導老師</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-[#9ab39d] mb-2">請選擇要檢核的項目（可複選）：</label>
+                            <div class="flex flex-wrap gap-3 text-sm text-[#e4ebe5]">
+                                <label class="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[#3d4d43] bg-[#212824] cursor-pointer hover:border-[#7f9b82]">
+                                    <input type="checkbox" name="missing-check-item" value="hired" checked class="accent-[#7f9b82]"> 雇用表
+                                </label>
+                                <label class="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[#3d4d43] bg-[#212824] cursor-pointer hover:border-[#7f9b82]">
+                                    <input type="checkbox" name="missing-check-item" value="report" checked class="accent-[#7f9b82]"> 投稿資料
+                                </label>
+                                <label class="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[#3d4d43] bg-[#212824] cursor-pointer hover:border-[#7f9b82]">
+                                    <input type="checkbox" name="missing-check-item" value="proposal" checked class="accent-[#7f9b82]"> 研究報告
+                                </label>
+                                <label class="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[#3d4d43] bg-[#212824] cursor-pointer hover:border-[#7f9b82]">
+                                    <input type="checkbox" name="missing-check-item" value="evalForm" class="accent-[#7f9b82]"> 指導評量表
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between flex-wrap gap-2">
+                                <label class="text-xs font-bold text-[#9ab39d]">郵件主旨</label>
+                                <span class="text-[11px] text-[#7f9b82]">可用變數：{studentName} 學生姓名、{missingItems} 未繳交項目</span>
+                            </div>
+                            <input id="passive-mail-subject" type="text" class="sage-input w-full px-3 py-2 rounded-lg text-sm">
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between flex-wrap gap-2">
+                                <label class="text-xs font-bold text-[#9ab39d]">郵件內容</label>
+                                <div class="flex gap-2">
+                                    <button type="button" onclick="insertTextFormat('passive-mail-body','bold')" class="px-2.5 py-1 rounded bg-[#212824] border border-[#4a5d51] text-[#9ab39d] text-xs font-bold">B 粗體</button>
+                                    <button type="button" onclick="insertTextFormat('passive-mail-body','mark')" class="px-2.5 py-1 rounded bg-[#212824] border border-[#4a5d51] text-[#9ab39d] text-xs">突出</button>
+                                    <button type="button" onclick="insertTextFormat('passive-mail-body','num')" class="px-2.5 py-1 rounded bg-[#212824] border border-[#4a5d51] text-[#9ab39d] text-xs">1. 編號</button>
+                                </div>
+                            </div>
+                            <textarea id="passive-mail-body" rows="6" class="sage-input w-full px-3 py-2 rounded-lg text-sm"></textarea>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="savePassiveMailTemplate()" class="px-4 py-2 rounded-lg bg-[#4d6954] hover:bg-[#5e7d63] text-[#e6ede7] text-xs font-bold transition">
+                                <i class="fa-solid fa-floppy-disk mr-1"></i>儲存通知範本
+                            </button>
+                            <button type="button" onclick="previewMissingStudents()" class="px-4 py-2 rounded-lg bg-[#7f9b82] hover:bg-[#9ab39d] text-[#181f1b] text-xs font-bold transition">
+                                <i class="fa-solid fa-magnifying-glass mr-1"></i>篩選未繳交學生
+                            </button>
+                        </div>
+
+                        <div id="missing-students-preview" class="hidden pt-3 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-sm font-bold text-[#e6ede7]">共篩選出 <span id="missing-students-count" class="text-[#d1be8a]">0</span> 位未繳交學生</span>
+                                <button type="button" onclick="sendPassiveMissingEmails()" class="px-4 py-2 rounded-lg bg-[#7f9b82] hover:bg-[#9ab39d] text-[#181f1b] text-xs font-bold transition">
+                                    <i class="fa-solid fa-paper-plane mr-1"></i>確認寄送未繳交通知信
+                                </button>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-xs border-collapse text-[#d6e0d8]">
+                                    <thead>
+                                        <tr class="bg-[#212824] text-[#9ab39d] text-left">
+                                            <th class="p-2 text-center">序號</th>
+                                            <th class="p-2">學號</th>
+                                            <th class="p-2">姓名</th>
+                                            <th class="p-2">收件者（學生）</th>
+                                            <th class="p-2">副本（指導老師）</th>
+                                            <th class="p-2">未繳交項目</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="missing-students-tbody"></tbody>
+                                </table>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -622,6 +712,11 @@
                     <option value="report">投稿完成回報</option>
                     <option value="proposal">研究計畫繳交</option>
                 </select>
+            </div>
+            <div class="flex gap-2">
+                <button type="button" onclick="insertTextFormat('edit-sch-content','bold')" class="px-2.5 py-1 rounded bg-[#181f1b] border border-[#4a5d51] text-[#9ab39d] text-xs font-bold">B 粗體</button>
+                <button type="button" onclick="insertTextFormat('edit-sch-content','mark')" class="px-2.5 py-1 rounded bg-[#181f1b] border border-[#4a5d51] text-[#9ab39d] text-xs">突出</button>
+                <button type="button" onclick="insertTextFormat('edit-sch-content','num')" class="px-2.5 py-1 rounded bg-[#181f1b] border border-[#4a5d51] text-[#9ab39d] text-xs">1. 編號</button>
             </div>
             <textarea id="edit-sch-content" rows="4" class="sage-input w-full px-3 py-2 rounded-lg text-sm"></textarea>
             <div class="flex justify-end gap-2 pt-2">
@@ -685,9 +780,45 @@
         </div>
     </div>
 
+    <!-- 新增/編輯主動提醒信彈窗 -->
+    <div id="edit-auto-mail-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+        <div class="bg-[#212824] border border-[#4a5d51] rounded-2xl p-6 max-w-2xl w-full shadow-2xl space-y-3 max-h-[90vh] overflow-y-auto">
+            <h3 id="auto-mail-modal-title" class="text-lg font-bold text-[#e6ede7]">編輯主動提醒信</h3>
+            <input id="edit-am-id" type="hidden">
+            <div class="grid sm:grid-cols-2 gap-3 items-center">
+                <div>
+                    <label class="block text-xs text-[#9ab39d] mb-1">對應作業時程節點（將於前一週發送）</label>
+                    <select id="edit-am-node" class="sage-input w-full px-3 py-2 rounded-lg text-sm"></select>
+                </div>
+                <label class="flex items-center gap-2 text-sm text-[#cdd9cf] mt-5">
+                    <input id="edit-am-enabled" type="checkbox" checked class="accent-[#7f9b82]"> 啟用此自動提醒排程
+                </label>
+            </div>
+            <div>
+                <label class="block text-xs text-[#9ab39d] mb-1">郵件主旨</label>
+                <input id="edit-am-subject" type="text" class="sage-input w-full px-3 py-2 rounded-lg text-sm">
+            </div>
+            <div class="space-y-1.5">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <label class="text-xs text-[#9ab39d]">郵件內容（可用 {studentName} 帶入學生姓名）</label>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="insertTextFormat('edit-am-body','bold')" class="px-2.5 py-1 rounded bg-[#181f1b] border border-[#4a5d51] text-[#9ab39d] text-xs font-bold">B 粗體</button>
+                        <button type="button" onclick="insertTextFormat('edit-am-body','mark')" class="px-2.5 py-1 rounded bg-[#181f1b] border border-[#4a5d51] text-[#9ab39d] text-xs">突出</button>
+                        <button type="button" onclick="insertTextFormat('edit-am-body','num')" class="px-2.5 py-1 rounded bg-[#181f1b] border border-[#4a5d51] text-[#9ab39d] text-xs">1. 編號</button>
+                    </div>
+                </div>
+                <textarea id="edit-am-body" rows="7" class="sage-input w-full px-3 py-2 rounded-lg text-sm"></textarea>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="document.getElementById('edit-auto-mail-modal').classList.add('hidden')" class="px-4 py-2 rounded-lg border border-[#4a5d51] text-[#cdd9cf] text-sm">取消</button>
+                <button onclick="saveAutoMailModal()" class="px-4 py-2 rounded-lg bg-[#7f9b82] text-[#181f1b] text-sm font-bold">儲存變更</button>
+            </div>
+        </div>
+    </div>
+
     <!-- 頁尾 -->
     <footer class="bg-[#181f1b] border-t border-[#313d35] py-5 text-center text-xs sm:text-sm text-[#9ab39d]">
-        高等教育深耕計畫──獎助學金 © 2026
+        高等教育深耕計畫──獎助學金 © 2027
     </footer>
 
     <!-- Toast 提示 -->
@@ -726,6 +857,30 @@
             subject: '【大專生專題研究前導型方案】已收到您的申請資料',
             body: `{teacherName} 老師，您好：\n本院已收到您的「大專生專題研究前導型方案」申請資料，請靜候審查通知。\n以下是您填寫的資料，如有錯誤請來信更正：\n{details}\n\n國立屏東大學資訊學院 敬啟`
         };
+
+        const DEFAULT_AUTO_EMAILS = [
+            {
+                id: 'am-1',
+                scheduleId: 'sch-4',
+                enabled: true,
+                subject: '【資訊學院】大專生專題研究前導型方案－文件繳交提醒',
+                body: `{studentName}同學，您好：\n\n提醒您，請記得於 2027-02-19 前繳交相關文件 (說明請參閱網站 https://ccs-nptu.github.io/research-pilot/ ，相關檔案可至下載專區下載)，如已繳交請忽略本封信件，謝謝您的合作！\n\n國立屏東大學資訊學院 敬啟`
+            },
+            {
+                id: 'am-2',
+                scheduleId: 'sch-5',
+                enabled: true,
+                subject: '【資訊學院】大專生專題研究前導型方案－文件繳交提醒',
+                body: `{studentName}同學，您好：\n\n提醒您，請記得於 2027-05-03 前繳交學習計畫指導評量表 (檔案可至網站 https://ccs-nptu.github.io/research-pilot/ 下載專區下載)，如已繳交請忽略本封信件，謝謝您的合作！\n\n國立屏東大學資訊學院 敬啟`
+            }
+        ];
+
+        const DEFAULT_PASSIVE_EMAIL = {
+            subject: '【資訊學院】大專生專題研究前導型方案－未繳交通知',
+            body: `{studentName}同學，您好：\n\n提醒您，您尚未繳交{missingItems}，麻煩請盡速繳交 (紙本文件請繳交給承辦窗口、電子檔請至網站 https://ccs-nptu.github.io/research-pilot/ 上傳，相關檔案可至下載專區下載)，如已繳交請忽略本封信件，謝謝您的合作！\n\n國立屏東大學資訊學院 敬啟`
+        };
+
+        let cachedMissingList = [];
 
         const PAGE_LABELS = {
             teacher: '教師申請',
@@ -809,6 +964,12 @@
                 .replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-[#edf2ee]">$1</strong>')
                 .replace(/==(.*?)==/g, '<mark class="bg-[#3b4d41] text-[#e6ede7] px-1 rounded">$1</mark>');
         }
+        function formatScheduleRichText(text) {
+            // 支援粗體/突出格式，同時保留原本內建的 <a> 超連結
+            return (text || '')
+                .replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-[#edf2ee]">$1</strong>')
+                .replace(/==(.*?)==/g, '<mark class="bg-[#3b4d41] text-[#e6ede7] px-1 rounded">$1</mark>');
+        }
 
         // IndexedDB
         function initDB() {
@@ -881,6 +1042,8 @@
                         if (d.settings.reportNotice) localStorage.setItem('reportNotice', d.settings.reportNotice);
                         if (d.settings.teacherSettings) localStorage.setItem('teacherSettings', d.settings.teacherSettings);
                         if (d.settings.teacherEmailTemplate) localStorage.setItem('teacherEmailTemplate', d.settings.teacherEmailTemplate);
+                        if (d.settings.autoEmails) localStorage.setItem('autoEmails', d.settings.autoEmails);
+                        if (d.settings.passiveEmailTemplate) localStorage.setItem('passiveEmailTemplate', d.settings.passiveEmailTemplate);
                     }
                     renderTimeline();
                     renderTeacherApplyAvailability();
@@ -889,7 +1052,7 @@
             } catch (e) {}
         }
 
-        // 作業時程橫式交錯時間線
+        // 作業時程橫式交錯時間線（日期更顯目、文字調大）
         async function renderTimeline() {
             const list = (await dbGetAll('schedules')).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
             const container = document.getElementById('timeline-container');
@@ -899,24 +1062,24 @@
                 const deadlineVal = item.isDeadline ?? item.deadline ?? item.showDeadline;
                 const isDeadline = deadlineVal === true || String(deadlineVal).toLowerCase() === 'true' || deadlineVal === '是' || deadlineVal === 1 || deadlineVal === '1';
                 const dateLabel = item.date
-                    ? `${item.date}${isDeadline ? ' <span class="text-[11px] px-1.5 py-0.5 rounded bg-[#3b392c] text-[#e0ce9d] ml-1">截止</span>' : ''}`
+                    ? `${item.date}${isDeadline ? ' <span class="text-xs px-1.5 py-0.5 rounded bg-[#4a442d] text-[#f0dca3] ml-1 align-middle">截止</span>' : ''}`
                     : '';
                 const btns = [item.link1, item.link2].filter(Boolean).map(l => {
                     const target = PAGE_KEY_MAP[l] || l;
-                    return `<button onclick="switchTab('${target}')" class="mt-2 mr-1.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#7f9b82] text-[#181f1b] font-bold text-xs hover:bg-[#9ab39d]">${PAGE_LABELS[l] || l} <i class="fa-solid fa-arrow-right text-[10px]"></i></button>`;
+                    return `<button onclick="switchTab('${target}')" class="mt-2.5 mr-1.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#7f9b82] text-[#181f1b] font-bold text-xs hover:bg-[#9ab39d]">${PAGE_LABELS[l] || l} <i class="fa-solid fa-arrow-right text-[10px]"></i></button>`;
                 }).join('');
-                const card = `<div class="w-[198px] bg-[#181f1b] border border-[#3d4d43] rounded-xl p-3 shadow-md text-left hover:border-[#7f9b82]/70 transition">
-                    ${dateLabel ? `<div class="text-xs font-bold text-[#e6ede7] mb-1">${dateLabel}</div>` : ''}
-                    <div class="text-xs text-[#cdd9cf] leading-relaxed whitespace-pre-line">${item.content}</div>
+                const card = `<div class="w-[216px] bg-[#181f1b] border border-[#3d4d43] rounded-xl p-3.5 shadow-md text-left hover:border-[#7f9b82]/70 transition">
+                    ${dateLabel ? `<div class="text-sm sm:text-base font-bold text-[#c2dac5] tracking-wide mb-1.5">${dateLabel}</div>` : ''}
+                    <div class="text-sm text-[#e0e8e2] leading-relaxed whitespace-pre-line">${formatScheduleRichText(item.content)}</div>
                     <div>${btns}</div>
                 </div>`;
                 return `
-                <div class="relative flex flex-col items-center w-[206px] shrink-0">
-                    <div class="h-[200px] flex flex-col items-center justify-end pb-0.5">
+                <div class="relative flex flex-col items-center w-[224px] shrink-0">
+                    <div class="h-[220px] flex flex-col items-center justify-end pb-0.5">
                         ${isTop ? `${card}<div class="w-px h-4 bg-[#7f9b82]/80 shadow-[0_0_5px_rgba(154,179,157,0.45)]"></div>` : ''}
                     </div>
                     <div class="relative z-10 w-7 h-7 rounded-full bg-[#7f9b82] text-[#181f1b] font-bold text-xs flex items-center justify-center border-[3px] border-[#212824] timeline-node-glow">${idx + 1}</div>
-                    <div class="h-[200px] flex flex-col items-center justify-start pt-0.5">
+                    <div class="h-[220px] flex flex-col items-center justify-start pt-0.5">
                         ${!isTop ? `<div class="w-px h-4 bg-[#7f9b82]/80 shadow-[0_0_5px_rgba(154,179,157,0.45)]"></div>${card}` : ''}
                     </div>
                 </div>`;
@@ -934,7 +1097,7 @@
             } catch { return { openDate: '', closeDate: '', forceClosed: true, closedMsg: '本方案申請已截止' }; }
         }
         function renderTeacherApplyAvailability() {
-            document.getElementById('teacher-guidelines-display').textContent = localStorage.getItem('teacherGuidelines') || DEFAULT_GUIDELINES;
+            document.getElementById('teacher-guidelines-display').innerHTML = formatRichText(localStorage.getItem('teacherGuidelines') || DEFAULT_GUIDELINES);
             document.getElementById('report-notice-display').innerHTML = formatRichText(localStorage.getItem('reportNotice') || DEFAULT_REPORT_NOTICE);
             const s = getTeacherSettings();
             const today = new Date().toISOString().slice(0, 10);
@@ -1110,6 +1273,7 @@
             if (sub === 'reports') renderAdminSubmissions('reports');
             if (sub === 'proposals') renderAdminSubmissions('proposals');
             if (sub === 'checklist') renderAdminChecklist();
+            if (sub === 'notifications') renderAdminNotifications();
         }
 
         // 後台 1: 時程管理
@@ -1122,7 +1286,7 @@
                         <button onclick="moveSchedule('${s.id}',1)" class="px-1.5 py-0.5 border border-[#4a5d51] rounded text-xs text-[#9ab39d]" ${i===list.length-1?'disabled':''}><i class="fa-solid fa-arrow-down"></i></button>
                     </td>
                     <td class="p-2 whitespace-nowrap">${s.date || '未定'}${s.isDeadline ? ' (截止)' : ''}</td>
-                    <td class="p-2 whitespace-pre-line">${s.content}</td>
+                    <td class="p-2 whitespace-pre-line">${formatScheduleRichText(s.content)}</td>
                     <td class="p-2 whitespace-nowrap space-x-1">
                         <button onclick="openEditSchedule('${s.id}')" class="px-2 py-1 rounded bg-[#2d3831] text-[#9ab39d] text-xs">編輯</button>
                         <button onclick="deleteSchedule('${s.id}')" class="px-2 py-1 rounded bg-[#3b2828] text-[#e09d9d] text-xs">刪除</button>
@@ -1178,7 +1342,7 @@
         }
         async function deleteSchedule(id) { await dbDelete('schedules', id); renderAdminSchedule(); renderTimeline(); }
 
-        // 後台 2: 教師申請資料（含每列編輯功能）
+        // 後台 2: 教師申請資料（含序號與每列編輯功能）
         async function renderAdminTeacher() {
             const s = getTeacherSettings();
             document.getElementById('ta-open-date').value = s.openDate || '';
@@ -1191,8 +1355,9 @@
             document.getElementById('ta-email-body').value = tpl.body || DEFAULT_EMAIL_TEMPLATE.body;
             const list = await dbGetAll('teacherApps');
             document.getElementById('ta-count').textContent = list.length;
-            document.getElementById('admin-ta-tbody').innerHTML = list.map(a => `
+            document.getElementById('admin-ta-tbody').innerHTML = list.map((a, idx) => `
                 <tr class="border-b border-[#313d35]">
+                    <td class="p-2 text-center text-[#9ab39d] font-medium">${idx + 1}</td>
                     <td class="p-2">${a.studentClass}</td><td class="p-2">${a.studentId}</td><td class="p-2">${a.studentName}</td>
                     <td class="p-2">${a.studentEmail}</td><td class="p-2">${a.teacherName}</td><td class="p-2">${a.teacherEmail}</td>
                     <td class="p-2">${a.dept}</td><td class="p-2 max-w-[180px] truncate">${a.summary}</td><td class="p-2">${a.createdAt}</td>
@@ -1355,13 +1520,14 @@
                 </tr>`).join('');
         }
 
-        // 後台 6: 檢核作業
+        // 後台 6: 檢核作業（含序號）
         async function renderAdminChecklist() {
             const [list, reports, proposals] = await Promise.all([dbGetAll('checklist'), dbGetAll('reports'), dbGetAll('proposals')]);
             const repSet = new Set(reports.map(r => (r.studentId || '').toUpperCase()));
             const propSet = new Set(proposals.map(p => (p.studentId || '').toUpperCase()));
-            document.getElementById('admin-checklist-tbody').innerHTML = list.map(c => `
+            document.getElementById('admin-checklist-tbody').innerHTML = list.map((c, idx) => `
                 <tr class="border-b border-[#313d35]">
+                    <td class="p-1 text-center text-[#9ab39d] font-medium">${idx + 1}</td>
                     <td class="p-1"><input value="${c.studentClass||''}" onchange="updateChecklistField('${c.id}','studentClass',this.value)" class="sage-input w-20 px-1 py-0.5 rounded"></td>
                     <td class="p-1"><input value="${c.studentId||''}" onchange="updateChecklistField('${c.id}','studentId',this.value.toUpperCase())" class="sage-input w-24 px-1 py-0.5 rounded"></td>
                     <td class="p-1"><input value="${c.name||''}" onchange="updateChecklistField('${c.id}','name',this.value)" class="sage-input w-20 px-1 py-0.5 rounded"></td>
@@ -1476,6 +1642,233 @@
             XLSX.writeFile(wb, '專題研究檢核清單.xlsx');
         }
 
+        // 後台 7: 郵件通知（主動寄信與被動寄信）
+        function getAutoEmails() {
+            try {
+                const parsed = JSON.parse(localStorage.getItem('autoEmails'));
+                return Array.isArray(parsed) && parsed.length ? parsed : JSON.parse(JSON.stringify(DEFAULT_AUTO_EMAILS));
+            } catch {
+                return JSON.parse(JSON.stringify(DEFAULT_AUTO_EMAILS));
+            }
+        }
+        function saveAutoEmailsToStorage(list) {
+            localStorage.setItem('autoEmails', JSON.stringify(list));
+            if (GAS_API_URL) {
+                fetch(GAS_API_URL, { method: 'POST', body: JSON.stringify({ action: 'saveSetting', key: 'autoEmails', value: list }) }).catch(() => {});
+            }
+        }
+        function getPassiveEmailTemplate() {
+            try {
+                return JSON.parse(localStorage.getItem('passiveEmailTemplate')) || { ...DEFAULT_PASSIVE_EMAIL };
+            } catch {
+                return { ...DEFAULT_PASSIVE_EMAIL };
+            }
+        }
+        function savePassiveMailTemplate() {
+            const val = {
+                subject: document.getElementById('passive-mail-subject').value.trim() || DEFAULT_PASSIVE_EMAIL.subject,
+                body: document.getElementById('passive-mail-body').value.trim() || DEFAULT_PASSIVE_EMAIL.body
+            };
+            localStorage.setItem('passiveEmailTemplate', JSON.stringify(val));
+            if (GAS_API_URL) {
+                fetch(GAS_API_URL, { method: 'POST', body: JSON.stringify({ action: 'saveSetting', key: 'passiveEmailTemplate', value: val }) }).catch(() => {});
+            }
+            showToast('已儲存未繳交通知範本');
+        }
+        function calcRemindDate(dateStr) {
+            if (!dateStr) return '（節點未設定日期）';
+            const d = new Date(dateStr + 'T00:00:00');
+            if (isNaN(d.getTime())) return '（日期格式錯誤）';
+            d.setDate(d.getDate() - 7);
+            return d.toISOString().slice(0, 10);
+        }
+        function formatEmailRichHtml(text) {
+            return formatRichText(text)
+                .replace(/(https?:\/\/[^\s，,。)）<]+)/g, '<a href="$1" target="_blank" class="underline text-[#9ab39d]">$1</a>');
+        }
+        async function renderAdminNotifications() {
+            const schedules = (await dbGetAll('schedules')).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+            const autoList = getAutoEmails();
+            const container = document.getElementById('auto-mail-list');
+            container.innerHTML = autoList.length ? autoList.map((am, idx) => {
+                const node = schedules.find(s => s.id === am.scheduleId);
+                const nodeText = node ? `節點 ${node.order}｜${node.date || '未定'}` : '未指定節點';
+                const remindDate = node && node.date ? calcRemindDate(node.date) : '尚未設定';
+                return `
+                <div class="border border-[#3d4d43] rounded-xl p-4 bg-[#212824] space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2 py-0.5 rounded bg-[#181f1b] border border-[#4a5d51] text-[#9ab39d] text-xs font-bold">#${idx + 1}</span>
+                            <span class="text-xs px-2 py-0.5 rounded ${am.enabled ? 'bg-[#2a3b31] text-[#c2dac5]' : 'bg-[#3b2828] text-[#e09d9d]'}">${am.enabled ? '啟用中' : '已停用'}</span>
+                            <span class="text-xs text-[#cdd9cf]"><i class="fa-regular fa-calendar mr-1 text-[#9ab39d]"></i>${nodeText}（前一週發送：<strong class="text-[#c2dac5]">${remindDate}</strong>）</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" onclick="sendAutoMailNow('${am.id}')" class="px-2.5 py-1 rounded bg-[#5e7d63] hover:bg-[#7f9b82] text-[#e6ede7] hover:text-[#181f1b] text-xs font-bold transition"><i class="fa-solid fa-paper-plane mr-1"></i>立即發送</button>
+                            <button type="button" onclick="openEditAutoMailModal('${am.id}')" class="px-2.5 py-1 rounded bg-[#2d3831] text-[#9ab39d] text-xs">編輯</button>
+                            <button type="button" onclick="deleteAutoMail('${am.id}')" class="px-2.5 py-1 rounded bg-[#3b2828] text-[#e09d9d] text-xs">刪除</button>
+                        </div>
+                    </div>
+                    <div class="text-sm font-bold text-[#e6ede7]">主旨：${am.subject}</div>
+                    <div class="text-xs text-[#cdd9cf] bg-[#181f1b] border border-[#313d35] rounded-lg p-3 whitespace-pre-line leading-relaxed">${formatEmailRichHtml(am.body)}</div>
+                </div>`;
+            }).join('') : '<p class="text-sm text-[#9ab39d]">目前尚無主動提醒信件。</p>';
+
+            const pTpl = getPassiveEmailTemplate();
+            document.getElementById('passive-mail-subject').value = pTpl.subject || DEFAULT_PASSIVE_EMAIL.subject;
+            document.getElementById('passive-mail-body').value = pTpl.body || DEFAULT_PASSIVE_EMAIL.body;
+        }
+        async function populateAutoMailNodeSelect(selectedId) {
+            const schedules = (await dbGetAll('schedules')).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+            const sel = document.getElementById('edit-am-node');
+            sel.innerHTML = schedules.map(s => {
+                const label = `節點 ${s.order}｜${s.date || '未定日期'} - ${(s.content || '').replace(/<[^>]+>/g, '').slice(0, 18)}`;
+                return `<option value="${s.id}" ${s.id === selectedId ? 'selected' : ''}>${label}</option>`;
+            }).join('');
+        }
+        async function openAddAutoMailModal() {
+            document.getElementById('auto-mail-modal-title').textContent = '新增主動提醒信';
+            document.getElementById('edit-am-id').value = '';
+            document.getElementById('edit-am-enabled').checked = true;
+            document.getElementById('edit-am-subject').value = '【資訊學院】大專生專題研究前導型方案－文件繳交提醒';
+            document.getElementById('edit-am-body').value = `{studentName}同學，您好：\n\n提醒您，請記得於截止日前繳交相關文件 (檔案可至網站 https://ccs-nptu.github.io/research-pilot/ 下載專區下載)，如已繳交請忽略本封信件，謝謝您的合作！\n\n國立屏東大學資訊學院 敬啟`;
+            await populateAutoMailNodeSelect('');
+            document.getElementById('edit-auto-mail-modal').classList.remove('hidden');
+        }
+        async function openEditAutoMailModal(id) {
+            const list = getAutoEmails();
+            const am = list.find(x => x.id === id);
+            if (!am) return;
+            document.getElementById('auto-mail-modal-title').textContent = '編輯主動提醒信';
+            document.getElementById('edit-am-id').value = am.id;
+            document.getElementById('edit-am-enabled').checked = am.enabled !== false;
+            document.getElementById('edit-am-subject').value = am.subject || '';
+            document.getElementById('edit-am-body').value = am.body || '';
+            await populateAutoMailNodeSelect(am.scheduleId);
+            document.getElementById('edit-auto-mail-modal').classList.remove('hidden');
+        }
+        function saveAutoMailModal() {
+            const id = document.getElementById('edit-am-id').value;
+            const list = getAutoEmails();
+            const payload = {
+                id: id || ('am-' + Date.now()),
+                scheduleId: document.getElementById('edit-am-node').value,
+                enabled: document.getElementById('edit-am-enabled').checked,
+                subject: document.getElementById('edit-am-subject').value.trim(),
+                body: document.getElementById('edit-am-body').value.trim()
+            };
+            if (id) {
+                const idx = list.findIndex(x => x.id === id);
+                if (idx > -1) list[idx] = payload;
+            } else {
+                list.push(payload);
+            }
+            saveAutoEmailsToStorage(list);
+            document.getElementById('edit-auto-mail-modal').classList.add('hidden');
+            renderAdminNotifications();
+            showToast('已儲存主動提醒信設定');
+        }
+        function deleteAutoMail(id) {
+            const list = getAutoEmails().filter(x => x.id !== id);
+            saveAutoEmailsToStorage(list);
+            renderAdminNotifications();
+            showToast('已刪除主動提醒信');
+        }
+        async function sendAutoMailNow(id) {
+            const am = getAutoEmails().find(x => x.id === id);
+            if (!am) return;
+            const checklist = await dbGetAll('checklist');
+            const targets = checklist.filter(c => c.email);
+            if (!targets.length) {
+                showToast('檢核清單中尚無包含 E-mail 的學生');
+                return;
+            }
+            targets.forEach(st => {
+                const body = (am.body || '').replace(/\{studentName\}/g, st.name || '同學');
+                fetch(GAS_API_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({ action: 'sendEmail', to: st.email, subject: am.subject, body })
+                }).catch(() => {});
+            });
+            showToast(`已發出 ${targets.length} 封提醒信至佇列`);
+        }
+        async function previewMissingStudents() {
+            const checked = Array.from(document.querySelectorAll('input[name="missing-check-item"]:checked')).map(el => el.value);
+            if (!checked.length) {
+                showToast('請至少勾選一項要檢核的項目');
+                return;
+            }
+            const [checklist, reports, proposals, teacherApps] = await Promise.all([
+                dbGetAll('checklist'), dbGetAll('reports'), dbGetAll('proposals'), dbGetAll('teacherApps')
+            ]);
+            const repSet = new Set(reports.map(r => (r.studentId || '').toUpperCase()));
+            const propSet = new Set(proposals.map(p => (p.studentId || '').toUpperCase()));
+            const advisorEmailMap = new Map();
+            teacherApps.forEach(t => {
+                if (t.studentId && t.teacherEmail) advisorEmailMap.set(t.studentId.toUpperCase(), t.teacherEmail);
+                if (t.teacherName && t.teacherEmail) advisorEmailMap.set(t.teacherName.trim(), t.teacherEmail);
+            });
+
+            const LABEL_MAP = { hired: '雇用表', report: '投稿資料', proposal: '研究報告', evalForm: '指導評量表' };
+            cachedMissingList = [];
+            checklist.forEach(c => {
+                const sid = (c.studentId || '').toUpperCase();
+                const missing = [];
+                if (checked.includes('hired') && !c.hired) missing.push(LABEL_MAP.hired);
+                if (checked.includes('report') && !repSet.has(sid)) missing.push(LABEL_MAP.report);
+                if (checked.includes('proposal') && !propSet.has(sid)) missing.push(LABEL_MAP.proposal);
+                if (checked.includes('evalForm') && !c.evalForm) missing.push(LABEL_MAP.evalForm);
+                if (missing.length > 0) {
+                    const advisorEmail = advisorEmailMap.get(sid) || advisorEmailMap.get((c.advisor || '').trim()) || '';
+                    cachedMissingList.push({
+                        studentId: sid,
+                        name: c.name || '',
+                        email: c.email || '',
+                        advisorEmail,
+                        missingItems: missing
+                    });
+                }
+            });
+
+            document.getElementById('missing-students-count').textContent = cachedMissingList.length;
+            document.getElementById('missing-students-tbody').innerHTML = cachedMissingList.length ? cachedMissingList.map((m, idx) => `
+                <tr class="border-b border-[#313d35]">
+                    <td class="p-2 text-center text-[#9ab39d]">${idx + 1}</td>
+                    <td class="p-2">${m.studentId}</td>
+                    <td class="p-2">${m.name}</td>
+                    <td class="p-2">${m.email || '<span class="text-[#d18a8a]">無信箱</span>'}</td>
+                    <td class="p-2">${m.advisorEmail || '<span class="text-[#7f9b82]">無</span>'}</td>
+                    <td class="p-2 text-[#f0dca3]">${m.missingItems.join('、')}</td>
+                </tr>`).join('') : '<tr><td colspan="6" class="p-4 text-center text-[#9ab39d]">所有學生皆已完成勾選項目之繳交！</td></tr>';
+            document.getElementById('missing-students-preview').classList.remove('hidden');
+        }
+        function sendPassiveMissingEmails() {
+            if (!cachedMissingList.length) {
+                showToast('請先篩選出未繳交學生');
+                return;
+            }
+            const subject = document.getElementById('passive-mail-subject').value.trim() || DEFAULT_PASSIVE_EMAIL.subject;
+            const bodyTpl = document.getElementById('passive-mail-body').value.trim() || DEFAULT_PASSIVE_EMAIL.body;
+            let sent = 0;
+            cachedMissingList.forEach(m => {
+                if (!m.email) return;
+                const body = bodyTpl
+                    .replace(/\{studentName\}/g, m.name || '同學')
+                    .replace(/\{missingItems\}/g, m.missingItems.join('、'));
+                fetch(GAS_API_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        action: 'sendEmail',
+                        to: m.email,
+                        cc: m.advisorEmail || '',
+                        subject,
+                        body
+                    })
+                }).catch(() => {});
+                sent++;
+            });
+            showToast(`已寄出 ${sent} 封未繳交通知信（含指導老師副本）`);
+        }
+
         // 置中寬廣生命之樹 Canvas（插畫風捲鬚與成對葉片）
         function initTechTreeCanvas() {
             const canvas = document.getElementById('techTreeCanvas');
@@ -1491,7 +1884,6 @@
                 const cx = w * 0.5, cy = h * 0.80;
                 roots = [];
                 floatDots = [];
-                // 樹根下常駐斜線（稍微密集、縮減擴散範圍 + 光澤流動差異更顯著）
                 for (let i = -26; i <= 26; i++) {
                     if (i === 0) continue;
                     const baseRatio = i / 26;
@@ -1507,7 +1899,6 @@
                     });
                 }
 
-                // 柔和圓點漂浮粒子
                 for (let i = 0; i < 32; i++) {
                     floatDots.push({
                         x: cx + (Math.random() - 0.5) * w * 0.72,
@@ -1520,7 +1911,6 @@
                 }
             }
 
-            // 繪製插畫風單片尖尾葉子（靜態、低飽和鼠尾草綠灰）
             function drawLeaf(x, y, size, angle, color, veinColor) {
                 ctx.save();
                 ctx.translate(x, y);
@@ -1532,7 +1922,6 @@
                 ctx.bezierCurveTo(size * 0.72, size * 0.30, size * 0.28, size * 0.46, 0, 0);
                 ctx.closePath();
                 ctx.fill();
-                // 細緻葉脈
                 ctx.strokeStyle = veinColor;
                 ctx.lineWidth = Math.max(0.8, size * 0.045);
                 ctx.beginPath();
@@ -1542,7 +1931,6 @@
                 ctx.restore();
             }
 
-            // 繪製插畫風螺旋捲鬚
             function drawSpiral(x, y, startAngle, maxR, dir, lineWidth, color) {
                 ctx.save();
                 ctx.strokeStyle = color;
@@ -1564,7 +1952,6 @@
                 ctx.restore();
             }
 
-            // 繪製漸細曲線枝條
             function drawTaperedBranch(x1, y1, cx1, cy1, x2, y2, wStart, wEnd, color) {
                 const segs = 20;
                 ctx.strokeStyle = color;
@@ -1589,7 +1976,7 @@
                 t += 0.0022;
                 ctx.clearRect(0, 0, w, h);
                 const cx = w * 0.5, cy = h * 0.80;
-                const s = Math.min(h * 0.82, w * 0.31); // 整體微縮，避免上方樹葉頂到頁框
+                const s = Math.min(h * 0.82, w * 0.31);
                 const trunkColor = '#3a4a3f';
                 const branchColor = '#46594c';
                 const leafDark = '#6b876f';
@@ -1597,7 +1984,6 @@
                 const leafLight = '#a8c2ab';
                 const vein = 'rgba(24, 31, 27, 0.35)';
 
-                // 1. 樹根斜線本體光澤流動（起點淡出透明以與樹根融合，無圓點，亂數流動差異更顯著）
                 roots.forEach(r => {
                     const p = (t * r.speed + r.phase) % 1;
                     const s1 = Math.max(0.08, p - 0.22);
@@ -1618,7 +2004,6 @@
                     ctx.stroke();
                 });
 
-                // 2. 插畫風優雅微彎曲主幹（底部自然展開與斜線融合）
                 ctx.fillStyle = trunkColor;
                 ctx.beginPath();
                 ctx.moveTo(cx - s * 0.13, cy + 5);
@@ -1628,7 +2013,6 @@
                 ctx.closePath();
                 ctx.fill();
 
-                // 樹根交界處柔和羽化陰影，讓樹幹與斜線過渡自然
                 const rootBlend = ctx.createRadialGradient(cx, cy + 2, s * 0.02, cx, cy + 2, s * 0.22);
                 rootBlend.addColorStop(0, 'rgba(24, 31, 27, 0.45)');
                 rootBlend.addColorStop(0.55, 'rgba(58, 74, 63, 0.28)');
@@ -1638,17 +2022,15 @@
                 ctx.ellipse(cx, cy + 3, s * 0.22, s * 0.06, 0, 0, Math.PI * 2);
                 ctx.fill();
 
-                // 3. 主分枝與次分枝（只修改彎曲方向，樹葉完全不動）
                 const branches = [
-                    { x1: cx - s * 0.02, y1: cy - s * 0.30, cx1: cx - s * 0.28, cy1: cy - s * 0.46, x2: cx - s * 0.56, y2: cy - s * 0.42, w1: s * 0.044, w2: s * 0.008 }, // 0: 左下
-                    { x1: cx - s * 0.015, y1: cy - s * 0.34, cx1: cx - s * 0.16, cy1: cy - s * 0.58, x2: cx - s * 0.41, y2: cy - s * 0.72, w1: s * 0.041, w2: s * 0.008 }, // 1: 左上
-                    { x1: cx, y1: cy - s * 0.35, cx1: cx - s * 0.02, cy1: cy - s * 0.58, x2: cx - s * 0.06, y2: cy - s * 0.78, w1: s * 0.037, w2: s * 0.007 }, // 2: 中央
-                    { x1: cx + s * 0.015, y1: cy - s * 0.34, cx1: cx + s * 0.16, cy1: cy - s * 0.58, x2: cx + s * 0.38, y2: cy - s * 0.73, w1: s * 0.041, w2: s * 0.008 }, // 3: 右上
-                    { x1: cx + s * 0.02, y1: cy - s * 0.30, cx1: cx + s * 0.28, cy1: cy - s * 0.46, x2: cx + s * 0.58, y2: cy - s * 0.43, w1: s * 0.044, w2: s * 0.008 }  // 4: 右下
+                    { x1: cx - s * 0.02, y1: cy - s * 0.30, cx1: cx - s * 0.28, cy1: cy - s * 0.46, x2: cx - s * 0.56, y2: cy - s * 0.42, w1: s * 0.044, w2: s * 0.008 },
+                    { x1: cx - s * 0.015, y1: cy - s * 0.34, cx1: cx - s * 0.16, cy1: cy - s * 0.58, x2: cx - s * 0.41, y2: cy - s * 0.72, w1: s * 0.041, w2: s * 0.008 },
+                    { x1: cx, y1: cy - s * 0.35, cx1: cx - s * 0.02, cy1: cy - s * 0.58, x2: cx - s * 0.06, y2: cy - s * 0.78, w1: s * 0.037, w2: s * 0.007 },
+                    { x1: cx + s * 0.015, y1: cy - s * 0.34, cx1: cx + s * 0.16, cy1: cy - s * 0.58, x2: cx + s * 0.38, y2: cy - s * 0.73, w1: s * 0.041, w2: s * 0.008 },
+                    { x1: cx + s * 0.02, y1: cy - s * 0.30, cx1: cx + s * 0.28, cy1: cy - s * 0.46, x2: cx + s * 0.58, y2: cy - s * 0.43, w1: s * 0.044, w2: s * 0.008 }
                 ];
                 branches.forEach(b => drawTaperedBranch(b.x1, b.y1, b.cx1, b.cy1, b.x2, b.y2, b.w1, b.w2, branchColor));
 
-                // 4. 插畫風螺旋捲鬚（起點精準連接於對應樹枝上）
                 function branchPoint(x1, y1, cx1, cy1, x2, y2, u) {
                     const m = 1 - u;
                     return {
@@ -1672,9 +2054,7 @@
                     drawSpiral(ox, oy, sp.a, sp.r, sp.dir, sp.w, branchColor);
                 });
 
-                // 5. 成組插畫風葉片（主枝沿線生長 + 錯落散落小葉片，增添生動活潑感）
                 const leafDefs = [
-                    // 0: 左下枝
                     { b: 0, u: 0.24, ox: 0.00, oy: 0.02, a: 2.3, sz: 0.084, c: leafLight },
                     { b: 0, u: 0.38, ox: -0.04, oy: -0.05, a: -2.2, sz: 0.082, c: leafDark },
                     { b: 0, u: 0.52, ox: 0.02, oy: 0.05, a: 2.6, sz: 0.078, c: leafMid },
@@ -1684,7 +2064,6 @@
                     { b: 0, u: 0.96, ox: 0.00, oy: -0.01, a: -2.5, sz: 0.094, c: leafLight },
                     { b: 0, u: 1.00, ox: 0.01, oy: 0.02, a: 2.9, sz: 0.088, c: leafDark },
 
-                    // 1: 左上枝
                     { b: 1, u: 0.20, ox: -0.03, oy: 0.04, a: -2.6, sz: 0.078, c: leafLight },
                     { b: 1, u: 0.34, ox: -0.04, oy: -0.03, a: -2.0, sz: 0.086, c: leafDark },
                     { b: 1, u: 0.48, ox: 0.04, oy: -0.02, a: -1.3, sz: 0.080, c: leafMid },
@@ -1694,7 +2073,6 @@
                     { b: 1, u: 0.96, ox: 0.00, oy: -0.01, a: -2.1, sz: 0.094, c: leafLight },
                     { b: 1, u: 1.00, ox: -0.02, oy: 0.02, a: -2.7, sz: 0.088, c: leafDark },
 
-                    // 2: 中央枝
                     { b: 2, u: 0.18, ox: -0.03, oy: 0.01, a: -2.1, sz: 0.080, c: leafDark },
                     { b: 2, u: 0.32, ox: 0.05, oy: -0.02, a: -0.9, sz: 0.082, c: leafMid },
                     { b: 2, u: 0.48, ox: -0.05, oy: 0.00, a: -2.3, sz: 0.084, c: leafLight },
@@ -1703,7 +2081,6 @@
                     { b: 2, u: 0.88, ox: 0.03, oy: -0.02, a: -1.2, sz: 0.084, c: leafLight },
                     { b: 2, u: 0.98, ox: -0.01, oy: -0.01, a: -1.8, sz: 0.092, c: leafLight },
 
-                    // 3: 右上枝
                     { b: 3, u: 0.20, ox: 0.03, oy: 0.04, a: -0.5, sz: 0.078, c: leafLight },
                     { b: 3, u: 0.34, ox: 0.04, oy: -0.03, a: -1.1, sz: 0.086, c: leafDark },
                     { b: 3, u: 0.48, ox: -0.04, oy: -0.02, a: -1.4, sz: 0.080, c: leafMid },
@@ -1713,7 +2090,6 @@
                     { b: 3, u: 0.96, ox: 0.00, oy: -0.01, a: -0.9, sz: 0.094, c: leafLight },
                     { b: 3, u: 1.00, ox: 0.02, oy: 0.02, a: -0.5, sz: 0.088, c: leafDark },
 
-                    // 4: 右下枝
                     { b: 4, u: 0.24, ox: 0.00, oy: 0.02, a: 0.7, sz: 0.084, c: leafDark },
                     { b: 4, u: 0.38, ox: 0.04, oy: -0.05, a: -0.4, sz: 0.082, c: leafLight },
                     { b: 4, u: 0.52, ox: -0.02, oy: 0.05, a: 0.9, sz: 0.078, c: leafMid },
@@ -1723,7 +2099,6 @@
                     { b: 4, u: 0.96, ox: 0.00, oy: -0.01, a: -0.5, sz: 0.094, c: leafLight },
                     { b: 4, u: 1.00, ox: -0.01, oy: 0.02, a: 0.2, sz: 0.088, c: leafDark },
 
-                    // 錯落點綴葉（在枝椏間輕盈散開）
                     { b: 0, u: 0.55, ox: -0.08, oy: -0.10, a: -1.7, sz: 0.068, c: leafLight },
                     { b: 1, u: 0.56, ox: -0.10, oy: 0.02, a: 2.8, sz: 0.066, c: leafMid },
                     { b: 1, u: 0.72, ox: 0.08, oy: -0.05, a: -0.8, sz: 0.070, c: leafLight },
@@ -1737,7 +2112,6 @@
                     drawLeaf(pt.x + lf.ox * s, pt.y + lf.oy * s, lf.sz * s, lf.a, lf.c, vein);
                 });
 
-                // 6. 柔和的圓點漂浮動畫
                 floatDots.forEach(d => {
                     d.y -= d.vy;
                     if (d.y < -6) {
