@@ -1647,6 +1647,7 @@
                             idNumber: String(r['身分證字號'] || r.idNumber || '').trim(),
                             email: String(r['E-mail'] || r['Email'] || r.email || '').trim(),
                             advisor: String(r['指導老師'] || r.advisor || '').trim(),
+                            advisorEmail: String(r['指導老師E-mail'] || r['指導老師 E-mail'] || r['老師E-mail'] || r['老師 E-mail'] || r['指導老師Email'] || r['指導老師信箱'] || r['老師信箱'] || r.advisorEmail || '').trim(),
                             hired: r['僱用表'] === true || r['僱用表'] === '是' || r['僱用表'] === 'V' || r.hired === true,
                             evalForm: r['指導評量表'] === true || r['指導評量表'] === '是' || r['指導評量表'] === 'V' || r.evalForm === true,
                             passedNstc: r['通過國科會'] === true || r['通過國科會'] === '是' || r['通過國科會'] === 'V' || r.passedNstc === true
@@ -1861,7 +1862,7 @@
                 if (checked.includes('proposal') && !propSet.has(sid)) missing.push(LABEL_MAP.proposal);
                 if (checked.includes('evalForm') && !c.evalForm) missing.push(LABEL_MAP.evalForm);
                 if (missing.length > 0) {
-                    const advisorEmail = advisorEmailMap.get(sid) || advisorEmailMap.get((c.advisor || '').trim()) || '';
+                    const advisorEmail = (c.advisorEmail || '').trim() || advisorEmailMap.get(sid) || advisorEmailMap.get((c.advisor || '').trim()) || '';
                     cachedMissingList.push({
                         studentId: sid,
                         name: c.name || '',
