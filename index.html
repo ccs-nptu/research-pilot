@@ -585,6 +585,49 @@
                     </div>
                 </div>
 
+                <!-- 後台 6: 檢核作業（完整還原含序號） -->
+                <div id="admin-sub-checklist" class="admin-sub-panel hidden space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="addManualStudent()" class="px-3.5 py-2 rounded-lg bg-[#7f9b82] hover:bg-[#9ab39d] text-[#181f1b] text-xs font-bold transition">
+                                <i class="fa-solid fa-plus mr-1"></i>新增學生
+                            </button>
+                            <button type="button" onclick="saveAllChecklist()" class="px-3.5 py-2 rounded-lg bg-[#7f9b82] hover:bg-[#9ab39d] text-[#181f1b] text-xs font-bold transition">
+                                <i class="fa-solid fa-floppy-disk mr-1"></i>儲存變更
+                            </button>
+                            <label class="px-3.5 py-2 rounded-lg border border-[#4a5d51] text-[#cdd9cf] hover:bg-[#2a342e] text-xs font-medium cursor-pointer transition inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-file-import"></i>上傳 Excel/CSV
+                                <input type="file" accept=".xlsx,.xls,.csv" class="hidden" onchange="importChecklistFile(event)">
+                            </label>
+                        </div>
+                        <button type="button" onclick="exportChecklistExcel()" class="px-3.5 py-2 rounded-lg bg-[#7f9b82] hover:bg-[#9ab39d] text-[#181f1b] text-xs font-bold transition">
+                            <i class="fa-solid fa-file-excel mr-1"></i>下載 Excel 檔
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs border-collapse text-[#d6e0d8]">
+                            <thead>
+                                <tr class="bg-[#181f1b] text-[#9ab39d] text-left">
+                                    <th class="p-2 text-center">序號</th>
+                                    <th class="p-2">系級</th>
+                                    <th class="p-2">學號</th>
+                                    <th class="p-2">姓名</th>
+                                    <th class="p-2">身分證字號</th>
+                                    <th class="p-2">E-mail</th>
+                                    <th class="p-2">指導老師</th>
+                                    <th class="p-2 text-center">雇用表</th>
+                                    <th class="p-2 text-center">投稿資料</th>
+                                    <th class="p-2 text-center">研究報告</th>
+                                    <th class="p-2 text-center">指導評量表</th>
+                                    <th class="p-2 text-center">通過國科會</th>
+                                    <th class="p-2 text-center">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-checklist-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
                 <!-- 後台 7: 郵件通知（主動寄信與被動寄信） -->
                 <div id="admin-sub-notifications" class="admin-sub-panel hidden space-y-6">
                     <!-- 7-1 主動寄信 -->
@@ -1539,7 +1582,7 @@
                     <td class="p-1 text-center">${propSet.has((c.studentId||'').toUpperCase())?'<span class="text-[#9ab39d] font-bold">已繳</span>':'<span class="text-[#69786e]">未繳</span>'}</td>
                     <td class="p-1 text-center"><input type="checkbox" ${c.evalForm?'checked':''} onchange="updateChecklistField('${c.id}','evalForm',this.checked)" class="accent-[#7f9b82]"></td>
                     <td class="p-1 text-center"><input type="checkbox" ${c.passedNstc?'checked':''} onchange="updateChecklistField('${c.id}','passedNstc',this.checked)" class="accent-[#7f9b82]"></td>
-                    <td class="p-1"><button onclick="dbDelete('checklist','${c.id}').then(renderAdminChecklist)" class="text-[#d18a8a]"><i class="fa-solid fa-trash"></i></button></td>
+                    <td class="p-1 text-center"><button onclick="dbDelete('checklist','${c.id}').then(renderAdminChecklist)" class="text-[#d18a8a]"><i class="fa-solid fa-trash"></i></button></td>
                 </tr>`).join('');
         }
         async function updateChecklistField(id, field, val) {
@@ -1566,7 +1609,7 @@
                 const item = byId.get(match[1]);
                 if (!item) continue;
                 const inputs = tr.querySelectorAll('input');
-                if (inputs.length >= 8) {
+                if (inputs.length >= 9) {
                     item.studentClass = inputs[0].value.trim();
                     item.studentId = inputs[1].value.trim().toUpperCase();
                     item.name = inputs[2].value.trim();
